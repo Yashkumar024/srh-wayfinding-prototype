@@ -389,7 +389,7 @@ window.WFS = (function () {
       <div class="arrive-hero"><div class="check">${icon.check}</div>
         <h1>You’ve arrived</h1><div class="dname">${d.name}</div>
         <p>${R[destId].real ? R[destId].credit : "This route is an illustrative placeholder. Final wording will use verified campus directions."}</p></div>`,
-      `<button class="p-btn ghost wide" data-act="done">Back to destinations</button>
+      `<button class="p-btn ghost wide" data-act="done">All destinations</button>
        <button class="p-btn primary" data-act="done">Done</button>`);
   }
 

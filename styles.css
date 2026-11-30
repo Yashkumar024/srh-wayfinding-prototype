@@ -704,3 +704,8 @@ section.block .row .caption { text-align: center; }
 .step-preview li { counter-increment: sp; display: flex; gap: 10px; align-items: baseline; font-size: 14px; line-height: 1.35; font-weight: 600; color: var(--char-2); }
 .step-preview li::before { content: counter(sp); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--stone); color: var(--char); font-size: 12px; font-weight: 800; display: inline-grid; place-items: center; transform: translateY(5px); }
 .step-preview + .placeholder-note { margin-top: 14px; }
+/* Arrival screen: centred, and the dark card fills the space above the buttons on a real phone */
+.arrive-hero { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.arrive-hero p { max-width: 30ch; }
+.phone.real .p-body > .arrive-hero { flex: 1 1 auto; margin-bottom: 4px; }
+.phone.real .p-btn.ghost.wide { white-space: nowrap; }

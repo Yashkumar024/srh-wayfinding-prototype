@@ -93,10 +93,10 @@ window.WFS = (function () {
     return `<svg viewBox="0 0 300 205" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrative schematic map, not to scale">
       <rect width="300" height="205" fill="${wf ? "#f3f3f3" : "#EFEBE5"}"/>
       ${blocks.map((b) => `<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="5" fill="${blockFill}" stroke="${blockStroke}" stroke-width="1.5"/>`).join("")}
-      ${out ? `<rect x="7" y="5" width="186" height="176" rx="8" fill="none" stroke="${wf ? "#888" : "#1F1D1B"}" stroke-width="2.5"/>
+      ${out ? `<rect x="7" y="5" width="186" height="176" rx="8" fill="${wf ? "#e9e9e9" : "#E6E0D8"}"/>
         <rect x="68" y="47" width="64" height="18" rx="5" fill="${wf ? "#444" : "#1F1D1B"}"/>
         <text x="100" y="60" text-anchor="middle" font-size="11" font-weight="800" font-family="Inter, Arial" fill="#fff">The Shed</text>` : ""}
-      ${out ? `<rect x="222" y="36" width="66" height="66" rx="5" fill="${wf ? "#e6e6e6" : "#fff"}" stroke="#1F1D1B" stroke-width="2.5"/>
+      ${out ? `<rect x="222" y="36" width="66" height="66" rx="5" fill="${wf ? "#e6e6e6" : "#fff"}" stroke="${wf ? "#888" : "#F26A21"}" stroke-width="2.5"/>
         <text x="255" y="122" text-anchor="middle" font-size="11" font-weight="800" font-family="Inter, Arial" fill="#1F1D1B">${r.map.label}</text>` : ""}
       <polyline points="${pts}" fill="none" stroke="${route}" stroke-width="6" stroke-dasharray="${wf ? "6 5" : "0"}" stroke-linecap="round" stroke-linejoin="round"/>
       <circle cx="150" cy="192" r="8" fill="${wf ? "#fff" : "#1F1D1B"}" stroke="${wf ? "#222" : "#fff"}" stroke-width="3"/>
@@ -332,6 +332,7 @@ window.WFS = (function () {
         <div class="stat"><b>${r.dist}</b><span>distance</span></div>
         <div class="stat"><b>${r.steps.length}</b><span>steps</span></div>
       </div>
+      ${real ? `<ol class="step-preview" aria-label="All steps">${r.steps.map((st) => `<li>${st.text}</li>`).join("")}</ol>` : ""}
       <div class="placeholder-note">${r.real ? `Real route with photos. ${r.credit} Map is schematic.` : "Time and distance are placeholder estimates."}</div>`,
       `<button class="p-btn primary" data-act="start">Start directions ${icon.arrowR}</button>`);
   }

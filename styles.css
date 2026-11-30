@@ -689,6 +689,18 @@ section.block .row .caption { text-align: center; }
 
 /* Alignment: keep halos and tags inside the content edge */
 .start-row .dot { margin-left: 4px; flex: none; }
-.bar i.now { box-shadow: inset 0 0 0 2px var(--char); }
+.bar i.now { box-shadow: none; }
 .p-body .map-wrap .illus-tag { position: static; display: inline-block; margin: 0 10px 10px; }
 .phone-dest-list .dest-btn .lbl small { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; color: #BDB6AE; letter-spacing: 0; }
+
+/* Live phone: the step photo / arrow card and the map grow to fill the screen, so there is
+   no empty gap above the buttons on tall phones. */
+.phone.real .p-body > .photo-card { flex: 1 1 auto; aspect-ratio: auto; min-height: min(240px, 30vh); max-height: none; }
+.phone.real .p-body > .arrow-card { flex: 1 1 auto; height: auto; min-height: min(240px, 30vh); }
+.phone.real .p-body > .photo-card img { position: absolute; inset: 0; }
+.phone.real .p-body > .placeholder-note { margin-bottom: 4px; }
+/* Overview: short list of every step, so the student knows what is coming */
+.step-preview { list-style: none; counter-reset: sp; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.step-preview li { counter-increment: sp; display: flex; gap: 10px; align-items: baseline; font-size: 14px; line-height: 1.35; font-weight: 600; color: var(--char-2); }
+.step-preview li::before { content: counter(sp); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--stone); color: var(--char); font-size: 12px; font-weight: 800; display: inline-grid; place-items: center; transform: translateY(5px); }
+.step-preview + .placeholder-note { margin-top: 14px; }

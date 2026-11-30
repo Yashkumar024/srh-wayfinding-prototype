@@ -93,6 +93,9 @@ window.WFS = (function () {
     return `<svg viewBox="0 0 300 205" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrative schematic map, not to scale">
       <rect width="300" height="205" fill="${wf ? "#f3f3f3" : "#EFEBE5"}"/>
       ${blocks.map((b) => `<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="5" fill="${blockFill}" stroke="${blockStroke}" stroke-width="1.5"/>`).join("")}
+      ${out ? `<rect x="7" y="5" width="186" height="176" rx="8" fill="none" stroke="${wf ? "#888" : "#1F1D1B"}" stroke-width="2.5"/>
+        <rect x="68" y="47" width="64" height="18" rx="5" fill="${wf ? "#444" : "#1F1D1B"}"/>
+        <text x="100" y="60" text-anchor="middle" font-size="11" font-weight="800" font-family="Inter, Arial" fill="#fff">The Shed</text>` : ""}
       ${out ? `<rect x="222" y="36" width="66" height="66" rx="5" fill="${wf ? "#e6e6e6" : "#fff"}" stroke="#1F1D1B" stroke-width="2.5"/>
         <text x="255" y="122" text-anchor="middle" font-size="11" font-weight="800" font-family="Inter, Arial" fill="#1F1D1B">${r.map.label}</text>` : ""}
       <polyline points="${pts}" fill="none" stroke="${route}" stroke-width="6" stroke-dasharray="${wf ? "6 5" : "0"}" stroke-linecap="round" stroke-linejoin="round"/>
@@ -130,6 +133,59 @@ window.WFS = (function () {
     });
     const label = `Building floors G to 5${NOT_SRH.length ? `. Floors ${NOT_SRH.join(" and ")} are not part of the university` : ""}`;
     return `<svg class="floors" viewBox="0 0 ${note ? 345 : 260} 260" role="img" aria-label="${label}">${g}</svg>`;
+  }
+
+  /* Two campus buildings for the phone list screen.
+     The Shed: the main building (G–5) with the Service Hub and Event Space; floors in
+     NOT_SRH_FLOORS are grey. The Cube: a separate, lower building outside. Both stand on
+     the same ground line (y 186) so their sizes read side by side. Isometric, illustrative. */
+  function isoBox(x0, y0, a, b, h, z, cols) {
+    // front corner (x0, y0) at height z; left side length a, right side length b, box height h
+    const c = 0.866, s = 0.5;
+    const P = (dx, dy, dz) => `${(x0 + dx).toFixed(1)},${(y0 + dy - dz).toFixed(1)}`;
+    const L = [-a * c, -a * s], Rv = [b * c, -b * s];
+    const left = [P(0, 0, z), P(L[0], L[1], z), P(L[0], L[1], z + h), P(0, 0, z + h)].join(" ");
+    const right = [P(0, 0, z), P(Rv[0], Rv[1], z), P(Rv[0], Rv[1], z + h), P(0, 0, z + h)].join(" ");
+    let out = `<polygon points="${left}" fill="${cols.l}"/><polygon points="${right}" fill="${cols.r}"/>`;
+    if (cols.win) {
+      // window band across the middle of each face
+      const w1 = z + h * 0.35, w2 = z + h * 0.7;
+      out += `<polygon points="${[P(L[0] * 0.1, L[1] * 0.1, w1), P(L[0] * 0.9, L[1] * 0.9, w1), P(L[0] * 0.9, L[1] * 0.9, w2), P(L[0] * 0.1, L[1] * 0.1, w2)].join(" ")}" fill="${cols.win}"/>`;
+      out += `<polygon points="${[P(Rv[0] * 0.1, Rv[1] * 0.1, w1), P(Rv[0] * 0.9, Rv[1] * 0.9, w1), P(Rv[0] * 0.9, Rv[1] * 0.9, w2), P(Rv[0] * 0.1, Rv[1] * 0.1, w2)].join(" ")}" fill="${cols.win}"/>`;
+    }
+    if (cols.t) out += `<polygon points="${[P(0, 0, z + h), P(L[0], L[1], z + h), P(L[0] + Rv[0], L[1] + Rv[1], z + h), P(Rv[0], Rv[1], z + h)].join(" ")}" fill="${cols.t}"/>`;
+    return out;
+  }
+  function shedSVG() {
+    const labels = ["G", "1", "2", "3", "4", "5"], fh = 24, x0 = 70, y0 = 186, a = 64, b = 40;
+    let g = `<ellipse cx="${x0 - 6}" cy="${y0 + 2}" rx="66" ry="7" fill="rgba(31,29,27,.08)"/>`;
+    labels.forEach((lab, i) => {
+      const off = NOT_SRH.includes(lab), top = i === labels.length - 1;
+      g += isoBox(x0, y0, a, b, fh - 1.5, i * fh, off
+        ? { l: "#DAD4CC", r: "#C4BDB4", win: "rgba(255,255,255,.45)", t: top ? "#E8E3DC" : null }
+        : { l: "#F26A21", r: "#C9501A", win: "rgba(255,255,255,.32)", t: top ? "#F58A4F" : null });
+      const ly = y0 - b * 0.5 - i * fh - fh / 2 + 5;
+      g += `<text x="${x0 + b * 0.866 + 8}" y="${ly.toFixed(1)}" font-size="13" font-weight="800" font-family="Inter, Arial" fill="${off ? "#9A948C" : "#1F1D1B"}">${lab}</text>`;
+    });
+    const label = `The Shed, floors G to 5${NOT_SRH.length ? `. Floors ${NOT_SRH.join(" and ")} are not part of the university` : ""}`;
+    return `<svg class="bldg" viewBox="0 0 150 200" role="img" aria-label="${label}">${g}</svg>`;
+  }
+  function cubeSVG() {
+    const x0 = 75, y0 = 186, a = 50, b = 50, h = 66;
+    let g = `<ellipse cx="${x0}" cy="${y0 + 2}" rx="56" ry="7" fill="rgba(31,29,27,.08)"/>`;
+    g += isoBox(x0, y0, a, b, h, 0, { l: "#F26A21", r: "#C9501A", t: "#F58A4F" });
+    // window grid: 3 × 3 panes on each visible face
+    const c = 0.866, s = 0.5, lines = [];
+    for (let k = 1; k < 3; k++) {
+      const f = k / 3;
+      lines.push([x0 - a * c * f, y0 - a * s * f, x0 - a * c * f, y0 - a * s * f - h]);
+      lines.push([x0 + b * c * f, y0 - b * s * f, x0 + b * c * f, y0 - b * s * f - h]);
+      lines.push([x0, y0 - h * f, x0 - a * c, y0 - a * s - h * f]);
+      lines.push([x0, y0 - h * f, x0 + b * c, y0 - b * s - h * f]);
+    }
+    g += lines.map((l) => `<line x1="${l[0].toFixed(1)}" y1="${l[1].toFixed(1)}" x2="${l[2].toFixed(1)}" y2="${l[3].toFixed(1)}" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>`).join("");
+    g += `<polyline points="${x0},${y0} ${x0},${y0 - h}" stroke="#1F1D1B" stroke-opacity=".15" stroke-width="1"/>`;
+    return `<svg class="bldg" viewBox="0 0 150 200" role="img" aria-label="The Cube, a separate building outside">${g}</svg>`;
   }
 
   /* Real QR code (from qr-codes.js, generated by tools/make-qr.swift) with a 4-module quiet zone */
@@ -336,6 +392,6 @@ window.WFS = (function () {
        <button class="p-btn primary" data-act="done">Done</button>`);
   }
 
-  return { setReal, routeUrl, D, R, T, byId, icon, dirSVG, mapSVG, floorsSVG, qrSVG, setStepView, needsChoice, routeOf, phoneAccessChoice, wordmark, reachOverlay,
+  return { setReal, routeUrl, D, R, T, byId, icon, dirSVG, mapSVG, floorsSVG, shedSVG, cubeSVG, qrSVG, setStepView, needsChoice, routeOf, phoneAccessChoice, wordmark, reachOverlay,
     kioskWelcome, kioskQR, phoneChrome, phoneWaiting, phoneOverview, phoneStep, phoneArrival, progressHTML };
 })();

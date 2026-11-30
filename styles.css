@@ -676,3 +676,19 @@ section.block .row .caption { text-align: center; }
 .hero-lede { max-width: 34em; }
 .hero-facts { margin-top: 32px; }
 .topnav a.topnav-cta { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Phone list: two building cards (The Shed, The Cube) */
+.bldg-title { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; margin: 26px 0 10px; }
+.bldg-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bldg-card { display: flex; flex-direction: column; padding: 12px 14px 14px; background: #fff; border: 1px solid #E2DCD3; border-radius: 14px; }
+.bldg-card svg.bldg { display: block; width: 100%; max-width: 150px; height: auto; margin: 0 auto 8px; }
+.bldg-card b { font-size: 17px; font-weight: 800; color: var(--char); }
+.bldg-card p { margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); font-weight: 600; }
+.bldg-card .bldg-key { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 8px; font-size: 12px; }
+.bldg-card .bldg-key i { width: 12px; height: 12px; border-radius: 3px; background: #C4BDB4; flex: none; }
+
+/* Alignment: keep halos and tags inside the content edge */
+.start-row .dot { margin-left: 4px; flex: none; }
+.bar i.now { box-shadow: inset 0 0 0 2px var(--char); }
+.p-body .map-wrap .illus-tag { position: static; display: inline-block; margin: 0 10px 10px; }
+.phone-dest-list .dest-btn .lbl small { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; color: #BDB6AE; letter-spacing: 0; }

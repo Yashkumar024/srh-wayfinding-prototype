@@ -30,16 +30,28 @@
     return { view: 'overview', id, mode, base };
   }
 
+  // Second line under each destination name: which building, which floor
+  const SUB = { cube: 'Separate building', event: 'The Shed · 5th floor', service: 'The Shed · 1st floor' };
   function listScreen() {
     const body = `
       <h1>Where would you like to go?</h1>
       <p class="start-row"><span class="dot"></span>You are at the university entrance</p>
       <div class="phone-dest-list">
-        ${W.D.map((d) => `<a class="dest-btn" href="#${d.id}"><span class="ic">${W.icon[d.icon]}</span><span class="lbl">${d.name}</span><span class="go">${W.icon.arrowR}</span></a>`).join('')}
+        ${W.D.map((d) => `<a class="dest-btn" href="#${d.id}"><span class="ic">${W.icon[d.icon]}</span><span class="lbl">${d.name.split(' · ')[0]}${SUB[d.id] ? `<small>${SUB[d.id]}</small>` : ''}</span><span class="go">${W.icon.arrowR}</span></a>`).join('')}
       </div>
-      <div class="building-card">
-        ${W.floorsSVG(null, { note: true })}
-        <p><b>Our building</b>The university uses the ground floor, floor 1 and floors 4–5. Floors 2 and 3 (grey) belong to other tenants.</p>
+      <h2 class="bldg-title">Two buildings</h2>
+      <div class="bldg-cards">
+        <div class="bldg-card">
+          ${W.shedSVG()}
+          <b>The Shed</b>
+          <p>Main building. Service Hub (1st floor) and Event Space (5th floor).</p>
+          <p class="bldg-key"><i></i>Floors 2–3: not SRH</p>
+        </div>
+        <div class="bldg-card">
+          ${W.cubeSVG()}
+          <b>The Cube</b>
+          <p>Separate building, a short walk outside.</p>
+        </div>
       </div>
       <p class="placeholder-note real-note">Student design prototype. Routes are illustrative placeholders, not verified SRH campus directions.</p>`;
     return W.phoneChrome(null, body);

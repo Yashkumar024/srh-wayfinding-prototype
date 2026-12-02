@@ -734,3 +734,29 @@ section.block .row .caption { text-align: center; }
 @keyframes g-pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes g-spark { 0%, 60%, 100% { opacity: 0; } 15%, 45% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .greeter .g-wave, .greeter .g-bubble, .greeter .g-spark { animation: none; } .greeter .g-spark { opacity: 1; } }
+
+/* Kiosk: full-screen welcome */
+.k-intro { cursor: pointer; padding: 0 26px; background: var(--warm); }
+.k-intro .k-bar { flex: none; }
+.ki-text { position: relative; z-index: 2; margin-top: 30px; }
+.ki-hello { display: inline-block; margin: 0 0 10px; background: var(--char); color: #fff; font-weight: 800; font-size: 18px; padding: 6px 14px; border-radius: 999px; }
+.k-intro h1 { font-size: 50px; line-height: 1; letter-spacing: -0.03em; font-weight: 900; margin: 0; }
+.k-intro h1 span { color: var(--orange-deep); }
+.ki-sub { font-size: 19px; line-height: 1.35; font-weight: 600; color: var(--char-2); margin: 14px 0 0; max-width: 360px; }
+.ki-stage { position: relative; flex: 1 1 auto; min-height: 0; display: flex; align-items: flex-end; justify-content: center; margin: 0 -26px; overflow: hidden; }
+.ki-sun { position: absolute; width: 290px; height: 290px; border-radius: 50%; background: var(--orange); opacity: .16; left: 50%; bottom: -60px; transform: translateX(-50%); }
+.ki-stage .greeter { position: relative; width: 250px; height: auto; display: block; overflow: visible; }
+.ki-foot { flex: none; background: #fff; margin: 0 -26px; padding: 16px 22px 16px; border-top: 1px solid var(--stone-2); display: flex; flex-direction: column; gap: 12px; }
+.ki-steps { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; gap: 6px; }
+.ki-steps li { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--char-2); }
+.ki-steps b { width: 22px; height: 22px; border-radius: 50%; background: var(--orange); color: var(--char); display: grid; place-items: center; font-size: 12px; font-weight: 900; flex: none; }
+.ki-go { height: 78px; width: 100%; border: 0; border-radius: 18px; background: var(--orange); color: var(--char); font: inherit; font-size: 28px; font-weight: 900; letter-spacing: -0.01em; display: flex; align-items: center; justify-content: center; gap: 14px; cursor: pointer; box-shadow: 0 8px 0 var(--orange-deep); animation: ki-pulse 2.2s ease-in-out infinite; }
+.ki-go .arr { width: 40px; height: 40px; border-radius: 50%; background: var(--char); color: var(--orange); display: grid; place-items: center; }
+.ki-go .arr svg { width: 24px; height: 24px; }
+.ki-go:active { transform: translateY(4px); box-shadow: 0 4px 0 var(--orange-deep); }
+.ki-lang { align-self: center; }
+@keyframes ki-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+@media (prefers-reduced-motion: reduce) { .ki-go { animation: none; } }
+
+.ki-stage { padding-top: 14px; }
+.ki-steps li { line-height: 1.2; }

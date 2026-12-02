@@ -135,7 +135,7 @@
   }
   function screenUrl(screen) {
     const [dev, view, path] = screen.split(":");
-    if (dev === "kiosk") return `kiosk.html?noTrack=1${view === "qr" && path ? "#" + path : ""}`;
+    if (dev === "kiosk") return `kiosk.html?noTrack=1${view === "qr" && path ? "#" + path : view === "welcome" ? "#start" : ""}`;
     if (view === "list" || !path) return "route.html?noTrack=1";
     if (view === "overview" || view === "choice") return `route.html?noTrack=1#${path}`;
     if (view === "arrived") return `route.html?noTrack=1#${path}/arrived`;

@@ -9,6 +9,11 @@ window.WFS = (function () {
   const T = {
     en: {
       welcome: 'Welcome to <span>Campus Berlin</span>',
+      hello: "Hi there!",
+      introTitle: 'Welcome to <span>Campus Berlin</span>',
+      introSub: "Lost? No worries. I’ll show you the way to your room in three taps.",
+      introSteps: ["Choose a place", "Scan the QR code", "Follow your phone"],
+      go: "Let’s go",
       where: "Where would you like to go?",
       help: "Need help?", reception: "Reception",
       routeTo: "Route to",
@@ -26,6 +31,11 @@ window.WFS = (function () {
     },
     de: {
       welcome: 'Willkommen am <span>Campus Berlin</span>',
+      hello: "Hallo!",
+      introTitle: 'Willkommen am <span>Campus Berlin</span>',
+      introSub: "Verlaufen? Kein Problem. Ich zeige Ihnen den Weg in drei Schritten.",
+      introSteps: ["Ziel wählen", "QR-Code scannen", "Dem Handy folgen"],
+      go: "Los geht’s",
       where: "Wohin möchten Sie?",
       help: "Hilfe?", reception: "Empfang",
       routeTo: "Route zu",
@@ -234,14 +244,14 @@ window.WFS = (function () {
 
 
   /* Friendly greeter for the kiosk welcome screen: a cartoon guide in an SRH-orange hoodie who waves. */
-  function greeterSVG(lang = "en") {
+  function greeterSVG(lang = "en", { bubble = true } = {}) {
     const hi = lang === "de" ? "Hallo!" : "Hi!";
     const skin = "#F3C9A6", skinD = "#E0A982", hair = "#2B2522", char = "#1F1D1B", or = "#F26A21", orD = "#C9501A";
-    return `<svg class="greeter" viewBox="-40 40 260 210" role="img" aria-label="${lang === "de" ? "Eine Person winkt zur Begrüßung" : "A friendly guide waving hello"}">
-      <g class="g-bubble">
+    return `<svg class="greeter" viewBox="${bubble ? "-40 40 260 210" : "20 36 200 214"}" role="img" aria-label="${lang === "de" ? "Eine Person winkt zur Begrüßung" : "A friendly guide waving hello"}">
+      ${bubble ? `<g class="g-bubble">
         <path d="M-34 90 a14 14 0 0 1 14 -14 h68 a14 14 0 0 1 14 14 v12 l12 10 l-12 2 v2 a14 14 0 0 1 -14 14 h-68 a14 14 0 0 1 -14 -14z" fill="#fff" stroke="${char}" stroke-width="3" stroke-linejoin="round"/>
         <text x="14" y="110" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="${hi.length > 3 ? 20 : 24}" fill="${char}">${hi}</text>
-      </g>
+      </g>` : ""}
       <!-- body -->
       <path d="M46 250 v-40 c0 -34 24 -54 64 -54 s64 20 64 54 v40z" fill="${or}"/>
       <path d="M92 158 l18 22 l18 -22" fill="none" stroke="${orD}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -276,13 +286,39 @@ window.WFS = (function () {
     </svg>`;
   }
 
+  /* Kiosk: full-screen welcome (attract screen). Tap anywhere or "Let's go" to choose a destination. */
+  function kioskIntro({ lang = "en" } = {}) {
+    const t = T[lang];
+    return `<div class="kiosk k-intro" data-act="start">
+      <div class="k-bar">${wordmark}<div class="loc"><span class="dot"></span>${t.entrance}</div></div>
+      <div class="ki-text">
+        <p class="ki-hello">${t.hello}</p>
+        <h1>${t.introTitle}</h1>
+        <p class="ki-sub">${t.introSub}</p>
+      </div>
+      <div class="ki-stage">
+        <div class="ki-sun"></div>
+        ${greeterSVG(lang, { bubble: false })}
+      </div>
+      <div class="ki-foot">
+        <ol class="ki-steps">${t.introSteps.map((x, i) => `<li><b>${i + 1}</b>${x}</li>`).join("")}</ol>
+        <button class="ki-go" data-act="start">${t.go}<span class="arr">${icon.arrowR}</span></button>
+        <div class="lang ki-lang" role="group" aria-label="Language">
+          <button data-act="lang" data-v="en" aria-pressed="${lang === "en"}">EN</button>
+          <button data-act="lang" data-v="de" aria-pressed="${lang === "de"}">DE</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
   function kioskWelcome({ lang = "en", pressed = null, help = false } = {}) {
     const t = T[lang];
     return `<div class="kiosk">
       <div class="k-top k-hero">
         <div class="k-bar">${wordmark}<div class="loc"><span class="dot"></span>${t.entrance}</div></div>
         <h1>${t.welcome}</h1>
-        ${greeterSVG(lang)}
+        ${floorsSVG()}
+        <span class="illus-tag">Illustrative</span>
         <div class="here"><span class="dot"></span>${t.here}</div>
       </div>
       <div class="k-reach">
@@ -450,5 +486,5 @@ window.WFS = (function () {
   }
 
   return { setReal, routeUrl, D, R, T, byId, icon, dirSVG, mapSVG, floorsSVG, shedSVG, cubeSVG, qrSVG, setStepView, needsChoice, routeOf, phoneAccessChoice, wordmark, reachOverlay,
-    kioskWelcome, greeterSVG, kioskQR, phoneChrome, phoneWaiting, phoneOverview, phoneStep, phoneArrival, progressHTML };
+    kioskWelcome, kioskIntro, greeterSVG, kioskQR, phoneChrome, phoneWaiting, phoneOverview, phoneStep, phoneArrival, progressHTML };
 })();

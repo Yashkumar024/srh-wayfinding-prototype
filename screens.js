@@ -1,5 +1,5 @@
 /* Shared screen renderers for the review page, the kiosk app and the phone route.
-   No GPS, no camera, no backend: routes are illustrative placeholders from routes.js. */
+   No GPS, no camera: routes and step photos come from routes.js. */
 window.WFS = (function () {
   const D = window.DESTINATIONS;
   const R = window.ROUTES;

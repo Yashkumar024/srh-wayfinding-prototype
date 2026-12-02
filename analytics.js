@@ -115,7 +115,11 @@
     const x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
     const el = ev.target.closest("[data-act], a, button");
     let label = "";
-    if (el) label = (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    if (el) {
+      // innerText keeps the gap between a name and its second line ("Library · The Cube · 2nd floor")
+      const raw = el.getAttribute("aria-label") || (el.innerText || el.textContent || "");
+      label = raw.split(/\n+/).map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean).join(" · ").replace(/^\?\s*·?\s*/, "").slice(0, 60);
+    }
     track("click", {
       act: el ? el.dataset.act || (el.tagName === "A" ? "link" : "button") : "none",
       value: el ? el.dataset.v || el.getAttribute("href") || "" : "",

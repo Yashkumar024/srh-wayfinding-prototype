@@ -2,7 +2,7 @@
 
 A wayfinding prototype for the SRH University Berlin entrance. A portrait touchscreen kiosk stands outside the main entrance. A student picks one of four destinations, scans the QR code with their phone camera, and follows step-by-step walking directions in their phone's web browser.
 
-> **Student design prototype.** All maps, steps, distances and times are **illustrative placeholders**, except the **Service Hub** route: a real, walked route with a photo for every step, shared by classmates in the course group chat. No verified campus floor plan was available. This is not an official SRH service.
+> **Student design prototype.** All four routes (**The Cube**, **Library**, **Event Space**, **Service Hub**) are real, walked routes with a photo for every step. The Service Hub route and photos were shared by classmates in the course group chat. Maps are schematic and times are estimates. This is not an official SRH service.
 
 **Live (with study data):** https://srh-wayfinding-prototype.netlify.app/ · mirror without data collection: https://yashkumar024.github.io/srh-wayfinding-prototype/
 
@@ -32,7 +32,7 @@ Then open http://localhost:4321. The QR codes always point to the live site, bec
 
 | File | Purpose |
 |---|---|
-| `routes.js` | **All route content**: destinations, steps, times, distances, map paths, step-free (lift) alternatives, and the floors not used by the university (`NOT_SRH_FLOORS`, shown greyed out). Placeholders; replace these with verified directions. |
+| `routes.js` | **All route content**: destinations, steps, times, distances, map paths, step-free (lift) alternatives, and the floors not used by the university (`NOT_SRH_FLOORS`, shown greyed out). Walked photo routes; edit here when the building changes. |
 | `qr-codes.js` | Real QR codes for the four route URLs (generated, don't edit by hand) |
 | `screens.js` | Shared screen renderers used by all three pages |
 | `kiosk.js`, `route.js`, `app.js` | Page logic for the kiosk, the phone route and the review page |
@@ -48,7 +48,7 @@ swift tools/make-qr.swift https://NEW-ADDRESS/route.html > qr-codes.js
 
 ## Before real use
 
-- Replace the placeholder routes in `routes.js` with verified directions, including step-free routes.
+- Add photos of the stairs so the Event Space and Library can offer a stairs option too.
 - Check the kiosk mounting height and reachable touch area on site with wheelchair users. The seated-reach zone in this design is a design intent, not a measured specification.
 - Confirm the Reception location and contact details for the Help screen.
 
@@ -60,6 +60,6 @@ The Netlify site records anonymous usage for the study. Nothing is collected on 
 - **Recorded:** every tap with its position (for the heat map) and the button tapped, every screen and route step, the language, the UTC time in milliseconds (`t_utc`) and the time elapsed since the session began (`elapsed_ms`).
 - **Not recorded:** names, IP addresses or device identifiers.
 - **Database:** Netlify Blobs via the function `netlify/functions/events.mjs` (`POST`/`GET /api/events`).
-- **Dashboard:** [`analytics.html`](https://srh-wayfinding-prototype.netlify.app/analytics.html): sessions, per-session event log, heat map over the real screens, buttons tapped, CSV/JSON export.
+- **Dashboard:** [`analytics.html`](https://srh-wayfinding-prototype.netlify.app/analytics.html): one page with the headline numbers, the kiosk → phone → arrival funnel, navigation metrics (arrival success, navigation time, steps completed, going back, missed taps), a by-destination table, median time per step, activity per day, a tap heat map (heat or dots) over the real screens, buttons tapped, every session with its event log, and Events/Sessions CSV and JSON export. Filter by 24 h, 7 days, 30 days or all time.
 
 Deploy: `npx netlify-cli deploy --prod --dir . --functions netlify/functions --no-build`

@@ -301,7 +301,6 @@ window.WFS = (function () {
         ${greeterSVG(lang, { bubble: false })}
       </div>
       <div class="ki-foot">
-        <ol class="ki-steps">${t.introSteps.map((x, i) => `<li><b>${i + 1}</b>${x}</li>`).join("")}</ol>
         <button class="ki-go" data-act="start">${t.go}<span class="arr">${icon.arrowR}</span></button>
         <div class="lang ki-lang" role="group" aria-label="Language">
           <button data-act="lang" data-v="en" aria-pressed="${lang === "en"}">EN</button>

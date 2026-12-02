@@ -31,7 +31,7 @@
   }
 
   // Second line under each destination name: which building, which floor
-  const SUB = { cube: 'Separate building', event: 'The Shed · 5th floor', service: 'The Shed · 1st floor' };
+  const SUB = { cube: 'Separate building', lib: 'The Cube · 2nd floor', event: 'The Shed · 5th floor', service: 'The Shed · 1st floor' };
   function listScreen() {
     const body = `
       <h1>Where would you like to go?</h1>
@@ -50,10 +50,10 @@
         <div class="bldg-card">
           ${W.cubeSVG()}
           <b>The Cube</b>
-          <p>Separate building, a short walk outside.</p>
+          <p>Separate building, a short walk outside. Library on the 2nd floor.</p>
         </div>
       </div>
-      <p class="placeholder-note real-note">Student design prototype. Routes are illustrative placeholders, not verified SRH campus directions. Anonymous taps and screens are recorded for a student study; no personal data.</p>`;
+      <p class="placeholder-note real-note">Student design prototype. Routes were walked and photographed on site, but are not official SRH directions. Anonymous taps and screens are recorded for a student study; no personal data.</p>`;
     return W.phoneChrome(null, body);
   }
 

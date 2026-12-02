@@ -21,7 +21,8 @@
  *                   asks first whether the student needs a step-free route
  *                   (lift) or is fine with the stairs. Same fields as above.
  *
- * EXCEPTION: the Event Space and Service Hub routes are real, walked routes.
+ * EXCEPTION: all four routes are now real, walked routes with photos.
+ * The Cube and Library: photos taken on site; the Library is on the 2nd floor of The Cube (lift only).
  * Event Space: photos taken on site (lift route only).
  * Service Hub: Its steps and
  * photos were shared by classmates in the course group chat (originally made
@@ -32,36 +33,48 @@
  */
 window.NOT_SRH_FLOORS = ["2", "3"];
 
+// The walk from the main building to The Cube (shared by The Cube and the Library routes)
+const OUTDOOR_TO_CUBE = [
+  { dir: "door",     text: "Leave the main building through the sliding glass doors.", photo: "photos/cube-1.jpg", photoAlt: "Sliding glass entrance doors seen from inside the main building" },
+  { dir: "straight", text: "Outside, follow the cobblestone path along the building.", photo: "photos/cube-2.jpg", photoAlt: "Cobblestone path running along the main building towards a tall white building" },
+  { dir: "straight", text: "Keep going past the wooden seats.", photo: "photos/cube-3.jpg", photoAlt: "Wooden block seats on the cobblestone path next to a flower bed" },
+  { dir: "straight", text: "Ahead is The Cube: the grey building with the “srh” sign.", photo: "photos/cube-4.jpg", photoAlt: "Grey building with a large srh sign and “Campus Berlin” on its side" },
+  { dir: "straight", text: "Walk along The Cube towards its glass doors.", photo: "photos/cube-5.jpg", photoAlt: "Path between a white brick wall and The Cube, with glass doors ahead on the right" },
+  { dir: "right",    text: "The entrance is on the right, opposite the white building with the orange “srh”.", photo: "photos/cube-6.jpg", photoAlt: "White brick building with an orange srh sign on the left and The Cube on the right" },
+  { dir: "door",     text: "Go through the open glass door into The Cube.", photo: "photos/cube-7.jpg", photoAlt: "Open glass door of The Cube with the stage visible inside" },
+];
+
 window.DESTINATIONS = [
   { id: "cube",  name: "The Cube",                de: "The Cube",                    icon: "cube"  },
-  { id: "lib",   name: "Library",                 de: "Bibliothek",                  icon: "book"  },
+  { id: "lib",   name: "Library · The Cube",      de: "Bibliothek · The Cube",                  icon: "book"  },
   { id: "event", name: "Event Space · 5th floor", de: "Veranstaltungsraum · 5. OG", icon: "event" },
   { id: "service", name: "Service Hub · 1st floor", de: "Service Hub · 1. OG",     icon: "service" },
 ];
 
 window.ROUTES = {
   cube: {
-    // The Cube is a separate building, so this route leaves the main building. No stairs.
-    time: "~4 min", dist: "~200 m",
+    // Real route with photos taken on site. The Cube is a separate building: the route leaves the main building.
+    real: true,
+    credit: "Route and photos taken on site.",
+    time: "~4 min", dist: "~200 m outside",
     map: { path: [[150, 192], [205, 192], [205, 69], [222, 69]], floor: "Cube", label: "The Cube", outside: true },
-    steps: [
-      { dir: "straight", text: "From the kiosk, walk straight ahead across the forecourt." },
-      { dir: "right",    text: "Turn right onto the footpath along the main building." },
-      { dir: "straight", text: "Follow the footpath to the separate building, The Cube." },
-      { dir: "left",     text: "Turn left at the corner towards the entrance of The Cube." },
-      { dir: "door",     text: "Go through the main door into The Cube." },
-    ],
+    steps: OUTDOOR_TO_CUBE.concat([
+      { dir: "arrive", text: "You’re in The Cube: the big hall with the stage.", photo: "photos/cube-9.jpg", photoAlt: "Hall inside The Cube with rows of white chairs, a stage and a grey curtain" },
+    ]),
   },
   lib: {
-    time: "~2 min", dist: "~90 m",
-    map: { path: [[150, 192], [150, 110], [45, 110]], floor: "G" },
-    steps: [
-      { dir: "straight", text: "Walk straight ahead through the entrance." },
-      { dir: "right",    text: "Turn right at the corridor." },
-      { dir: "straight", text: "Continue straight past the doors." },
-      { dir: "left",     text: "Turn left at the next junction." },
-      { dir: "door",     text: "Go through the door to the Library." },
-    ],
+    // Real route: same outdoor walk as The Cube, then the lift to the 2nd floor of The Cube.
+    real: true,
+    credit: "Route photos taken on site.",
+    time: "~6 min", dist: "The Cube · 2nd floor",
+    map: { path: [[150, 192], [205, 192], [205, 69], [222, 69]], floor: "2", label: "The Cube", outside: true },
+    steps: OUTDOOR_TO_CUBE.concat([
+      { dir: "straight", text: "Walk past the stage, along the grey curtain, to the corridor at the back.", photo: "photos/cube-8.jpg", photoAlt: "Hall with chairs and a stage; a corridor opens at the back right beside a grey curtain" },
+      { dir: "straight", text: "Follow the orange stairs-and-lift sign down the corridor. The floor plan shows the Library on floor 2.", photo: "photos/lib-1.jpg", photoAlt: "Corridor with an orange stairs and lift sign and a floor plan of The Cube on the wall" },
+      { dir: "lift",     text: "Take the lift.", photo: "photos/lib-2.jpg", photoAlt: "Closed steel lift door in a concrete wall" },
+      { dir: "lift",     text: "Press 2 and ride up to the 2nd floor.", photo: "photos/lib-3.jpg", photoAlt: "Lift panel with the buttons 0, 1 and 2" },
+      { dir: "arrive",   text: "You’ve reached the Library on the 2nd floor.", photo: "photos/lib-4.jpg", photoAlt: "Library shelves full of books behind a long reading table" },
+    ]),
   },
   event: {
     // Real route with photos taken on site. Lift only: no photos of the stairs yet.

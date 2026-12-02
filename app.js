@@ -202,7 +202,7 @@
   /* Home: one card per destination, linking straight to the kiosk QR screen */
   const DEST_META = {
     cube: "Separate building",
-    lib: "Main building",
+    lib: "The Cube · 2nd floor",
     event: "Main building · 5th floor",
     service: "Main building · 1st floor",
   };

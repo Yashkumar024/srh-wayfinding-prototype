@@ -232,14 +232,57 @@ window.WFS = (function () {
       <button class="back-btn" data-act="closehelp">${t.close}</button></div>`;
   }
 
+
+  /* Friendly greeter for the kiosk welcome screen: a cartoon guide in an SRH-orange hoodie who waves. */
+  function greeterSVG(lang = "en") {
+    const hi = lang === "de" ? "Hallo!" : "Hi!";
+    const skin = "#F3C9A6", skinD = "#E0A982", hair = "#2B2522", char = "#1F1D1B", or = "#F26A21", orD = "#C9501A";
+    return `<svg class="greeter" viewBox="-40 40 260 210" role="img" aria-label="${lang === "de" ? "Eine Person winkt zur Begrüßung" : "A friendly guide waving hello"}">
+      <g class="g-bubble">
+        <path d="M-34 90 a14 14 0 0 1 14 -14 h68 a14 14 0 0 1 14 14 v12 l12 10 l-12 2 v2 a14 14 0 0 1 -14 14 h-68 a14 14 0 0 1 -14 -14z" fill="#fff" stroke="${char}" stroke-width="3" stroke-linejoin="round"/>
+        <text x="14" y="110" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="${hi.length > 3 ? 20 : 24}" fill="${char}">${hi}</text>
+      </g>
+      <!-- body -->
+      <path d="M46 250 v-40 c0 -34 24 -54 64 -54 s64 20 64 54 v40z" fill="${or}"/>
+      <path d="M92 158 l18 22 l18 -22" fill="none" stroke="${orD}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M100 176 v46 M120 176 v46" stroke="${char}" stroke-width="3"/>
+      <rect x="96" y="214" width="28" height="22" rx="4" fill="#fff" stroke="${char}" stroke-width="3"/>
+      <text x="110" y="230" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="10" fill="${orD}">SRH</text>
+      <!-- resting arm -->
+      <path d="M58 186 c-10 18 -12 36 -8 54" fill="none" stroke="${orD}" stroke-width="20" stroke-linecap="round"/>
+      <!-- neck + head -->
+      <rect x="99" y="138" width="22" height="22" rx="8" fill="${skinD}"/>
+      <ellipse cx="72" cy="104" rx="8" ry="10" fill="${skinD}"/>
+      <ellipse cx="148" cy="104" rx="8" ry="10" fill="${skinD}"/>
+      <circle cx="110" cy="100" r="40" fill="${skin}"/>
+      <path d="M70 98 c-2 -32 18 -48 42 -48 c26 0 44 16 40 46 c-6 -16 -18 -24 -30 -26 c-8 10 -30 18 -52 28z" fill="${hair}"/>
+      <circle cx="96" cy="104" r="4.5" fill="${char}"/>
+      <circle cx="126" cy="104" r="4.5" fill="${char}"/>
+      <circle cx="88" cy="118" r="6" fill="${or}" opacity=".28"/>
+      <circle cx="134" cy="118" r="6" fill="${or}" opacity=".28"/>
+      <path d="M98 120 q12 12 24 0" fill="none" stroke="${char}" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- waving arm -->
+      <g class="g-wave">
+        <path d="M160 182 c14 -10 22 -30 24 -54" fill="none" stroke="${or}" stroke-width="20" stroke-linecap="round"/>
+        <g transform="translate(185 112)">
+          <rect x="-13" y="-6" width="26" height="22" rx="10" fill="${skin}"/>
+          <rect x="-12" y="-24" width="7" height="22" rx="3.5" fill="${skin}"/>
+          <rect x="-4" y="-28" width="7" height="26" rx="3.5" fill="${skin}"/>
+          <rect x="4" y="-25" width="7" height="23" rx="3.5" fill="${skin}"/>
+          <rect x="-20" y="0" width="8" height="15" rx="4" transform="rotate(-30 -16 8)" fill="${skin}"/>
+        </g>
+      </g>
+      <path d="M142 66 l8 -6 M150 76 l10 -2" stroke="${or}" stroke-width="3" stroke-linecap="round" class="g-spark"/>
+    </svg>`;
+  }
+
   function kioskWelcome({ lang = "en", pressed = null, help = false } = {}) {
     const t = T[lang];
     return `<div class="kiosk">
       <div class="k-top k-hero">
         <div class="k-bar">${wordmark}<div class="loc"><span class="dot"></span>${t.entrance}</div></div>
         <h1>${t.welcome}</h1>
-        ${floorsSVG()}
-        <span class="illus-tag">Illustrative</span>
+        ${greeterSVG(lang)}
         <div class="here"><span class="dot"></span>${t.here}</div>
       </div>
       <div class="k-reach">
@@ -407,5 +450,5 @@ window.WFS = (function () {
   }
 
   return { setReal, routeUrl, D, R, T, byId, icon, dirSVG, mapSVG, floorsSVG, shedSVG, cubeSVG, qrSVG, setStepView, needsChoice, routeOf, phoneAccessChoice, wordmark, reachOverlay,
-    kioskWelcome, kioskQR, phoneChrome, phoneWaiting, phoneOverview, phoneStep, phoneArrival, progressHTML };
+    kioskWelcome, greeterSVG, kioskQR, phoneChrome, phoneWaiting, phoneOverview, phoneStep, phoneArrival, progressHTML };
 })();

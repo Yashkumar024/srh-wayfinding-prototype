@@ -724,3 +724,13 @@ section.block .row .caption { text-align: center; }
 }
 @media (max-width: 1060px) { .topnav a:not(.topnav-cta) { display: none; } }
 .topnav a.topnav-cta .long { margin-left: .3em; }
+
+/* Kiosk welcome: waving greeter */
+.k-hero .greeter { position: absolute; right: 6px; bottom: 0; width: 262px; height: auto; overflow: visible; }
+.greeter .g-wave { transform-box: view-box; transform-origin: 160px 186px; animation: g-wave 2.4s ease-in-out infinite; }
+.greeter .g-bubble { transform-box: view-box; transform-origin: 62px 104px; animation: g-pop .5s ease-out both; }
+.greeter .g-spark { animation: g-spark 2.4s ease-in-out infinite; }
+@keyframes g-wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30%, 50% { transform: rotate(-14deg); } 20%, 40% { transform: rotate(8deg); } }
+@keyframes g-pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes g-spark { 0%, 60%, 100% { opacity: 0; } 15%, 45% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .greeter .g-wave, .greeter .g-bubble, .greeter .g-spark { animation: none; } .greeter .g-spark { opacity: 1; } }

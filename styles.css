@@ -760,3 +760,11 @@ section.block .row .caption { text-align: center; }
 
 .ki-stage { padding-top: 14px; }
 .ki-steps li { line-height: 1.2; }
+
+/* SRH logo: white letters on orange */
+.wordmark .mark, .brand .mark { color: #fff; }
+
+/* Welcome screen: room around the EN/DE switch */
+.ki-foot { padding-bottom: 22px; gap: 14px; }
+.ki-lang { margin-top: 8px; }
+.ki-lang button { height: 40px; width: 64px; }

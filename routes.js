@@ -21,7 +21,9 @@
  *                   asks first whether the student needs a step-free route
  *                   (lift) or is fine with the stairs. Same fields as above.
  *
- * EXCEPTION: the Service Hub route is a real, walked route. Its steps and
+ * EXCEPTION: the Event Space and Service Hub routes are real, walked routes.
+ * Event Space: photos taken on site (lift route only).
+ * Service Hub: Its steps and
  * photos were shared by classmates in the course group chat (originally made
  * for their own wayfinding prototype) and are credited on screen via `credit`.
  *
@@ -62,26 +64,21 @@ window.ROUTES = {
     ],
   },
   event: {
-    time: "~6 min", dist: "~120 m",
-    map: { path: [[150, 192], [150, 55], [255, 55]], floor: "5" },
+    // Real route with photos taken on site. Lift only: no photos of the stairs yet.
+    real: true,
+    credit: "Route and photos taken on site.",
+    time: "~3 min", dist: "lift to 5th floor",
+    map: { path: [[150, 192], [150, 110], [150, 55], [255, 55]], floor: "5" },
     steps: [
-      { dir: "straight", text: "Walk straight ahead into the foyer." },
-      { dir: "up",       text: "Take the stairs up to the 5th floor." },
-      { dir: "left",     text: "Turn left at the corridor." },
-      { dir: "straight", text: "Continue to the end of the corridor." },
-      { dir: "door",     text: "Go through the door to the Event Space." },
+      { dir: "straight", text: "Walk past the reception desk to the glass door at the back.", photo: "photos/event-lift-1.jpg", photoAlt: "Entrance hall with the reception desk on the right and a glass door at the back" },
+      { dir: "door",     text: "Go through the glass door next to the big “srh” wall.", photo: "photos/event-lift-2.jpg", photoAlt: "Glass door in a concrete wall, next to a white wall with the orange srh logo" },
+      { dir: "right",    text: "In the hall, the lifts are on the right.", photo: "photos/event-lift-3.jpg", photoAlt: "Long hall with a light stone floor and lift doors on the right" },
+      { dir: "lift",     text: "Take the lift.", photo: "photos/event-lift-4.jpg", photoAlt: "Open steel lift" },
+      { dir: "lift",     text: "Press 5 and ride up to the 5th floor.", photo: "photos/event-lift-5.jpg", photoAlt: "Lift panel showing floor 5 and the buttons −1 to 5" },
+      { dir: "straight", text: "Leave the lift at “OG 5”.", photo: "photos/event-lift-6.jpg", photoAlt: "View out of the lift onto a landing marked OG 5" },
+      { dir: "door",     text: "Walk past the stairwell to the glass double door at the end and go through.", photo: "photos/event-lift-7.jpg", photoAlt: "5th floor landing with lifts on the left and a glass double door at the end" },
+      { dir: "arrive",   text: "The big open hall with the stage is the Event Space.", photo: "photos/event-lift-8.jpg", photoAlt: "Large open hall with a wooden floor, a stage and tall windows" },
     ],
-    stepFree: {
-      time: "~5 min", dist: "~140 m",
-      steps: [
-        { dir: "straight", text: "Walk straight ahead into the foyer." },
-        { dir: "right",    text: "Turn right to the lifts." },
-        { dir: "lift",     text: "Take the lift up to the 5th floor." },
-        { dir: "left",     text: "Leave the lift and turn left at the corridor." },
-        { dir: "straight", text: "Continue to the end of the corridor." },
-        { dir: "door",     text: "Go through the door to the Event Space." },
-      ],
-    },
   },
   service: {
     // Real route with photos, shared by classmates (see the note at the top of this file).

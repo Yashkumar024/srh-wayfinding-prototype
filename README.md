@@ -4,7 +4,7 @@ A wayfinding prototype for the SRH University Berlin entrance. A portrait touchs
 
 > **Student design prototype.** All maps, steps, distances and times are **illustrative placeholders**, except the **Service Hub** route: a real, walked route with a photo for every step, shared by classmates in the course group chat. No verified campus floor plan was available. This is not an official SRH service.
 
-**Live:** https://yashkumar024.github.io/srh-wayfinding-prototype/
+**Live (with study data):** https://srh-wayfinding-prototype.netlify.app/ · mirror without data collection: https://yashkumar024.github.io/srh-wayfinding-prototype/
 
 | Page | What it is |
 |---|---|
@@ -51,3 +51,15 @@ swift tools/make-qr.swift https://NEW-ADDRESS/route.html > qr-codes.js
 - Replace the placeholder routes in `routes.js` with verified directions, including step-free routes.
 - Check the kiosk mounting height and reachable touch area on site with wheelchair users. The seated-reach zone in this design is a design intent, not a measured specification.
 - Confirm the Reception location and contact details for the Help screen.
+
+## Study data (Netlify)
+
+The Netlify site records anonymous usage for the study. Nothing is collected on the GitHub Pages mirror (it keeps a copy only in that browser).
+
+- **Session id:** each kiosk visit gets an id (`k-…`). The kiosk QR code carries it to the phone (`route.html?sid=…&t0=…&lang=…#dest`), so the kiosk and the phone share one session.
+- **Recorded:** every tap with its position (for the heat map) and the button tapped, every screen and route step, the language, the UTC time in milliseconds (`t_utc`) and the time elapsed since the session began (`elapsed_ms`).
+- **Not recorded:** names, IP addresses or device identifiers.
+- **Database:** Netlify Blobs via the function `netlify/functions/events.mjs` (`POST`/`GET /api/events`).
+- **Dashboard:** [`analytics.html`](https://srh-wayfinding-prototype.netlify.app/analytics.html): sessions, per-session event log, heat map over the real screens, buttons tapped, CSV/JSON export.
+
+Deploy: `npx netlify-cli deploy --prod --dir . --functions netlify/functions --no-build`

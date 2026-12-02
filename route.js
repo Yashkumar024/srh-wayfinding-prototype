@@ -53,11 +53,13 @@
           <p>Separate building, a short walk outside.</p>
         </div>
       </div>
-      <p class="placeholder-note real-note">Student design prototype. Routes are illustrative placeholders, not verified SRH campus directions.</p>`;
+      <p class="placeholder-note real-note">Student design prototype. Routes are illustrative placeholders, not verified SRH campus directions. Anonymous taps and screens are recorded for a student study; no personal data.</p>`;
     return W.phoneChrome(null, body);
   }
 
+  let lastHash = null;
   function render() {
+    lastHash = location.hash;
     const s = parse();
     let html, title;
     if (s.view === 'list') { html = listScreen(); title = 'Choose a destination'; }
@@ -66,6 +68,14 @@
     else if (s.view === 'step') { html = W.phoneStep(s.id, s.i, s.mode); title = `Step ${s.i + 1} · ${W.byId(s.id).name}`; }
     else { html = W.phoneArrival(s.id, s.mode); title = `Arrived · ${W.byId(s.id).name}`; }
     app.innerHTML = html;
+    if (window.WFA) {
+      const n = s.id && s.view !== 'choice' ? W.routeOf(s.id, s.mode).steps.length : undefined;
+      const path = [s.id, s.mode, s.view === 'step' ? s.i + 1 : null].filter(Boolean).join('/');
+      window.WFA.screen(`phone:${s.view}${path ? ':' + path : ''}`, {
+        route: s.id, mode: s.mode || undefined, step: s.view === 'step' ? s.i + 1 : undefined, steps: n,
+      });
+      if (s.view === 'arrived') window.WFA.track('arrive', {});
+    }
     document.title = `${title} · Campus Berlin Wayfinding`;
     window.scrollTo(0, 0);
     const focusEl = app.querySelector('.instruction, h1');
@@ -85,8 +95,11 @@
     else if (a === 'next') location.hash = s.i + 1 < n ? `${s.base}/${s.i + 2}` : `${s.base}/arrived`;
     else if (a === 'prev') location.hash = s.i > 0 ? `${s.base}/${s.i}` : s.base;
     else if (a === 'done') location.hash = '';
+    else return;
+    // render straight away so every step is shown (and recorded) even with very fast taps
+    if (location.hash !== lastHash) render();
   });
 
-  window.addEventListener('hashchange', render);
+  window.addEventListener('hashchange', () => { if (location.hash !== lastHash) render(); });
   render();
 })();

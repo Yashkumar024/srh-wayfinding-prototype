@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Study Data · Campus Berlin Wayfinding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261202c">
+  <style>
+    body { background: var(--warm); }
+    .dash { max-width: 1240px; margin: 0 auto; padding: 24px 24px 60px; }
+    .dash h1 { font-size: 34px; letter-spacing: -0.02em; margin: 6px 0 4px; }
+    .dash .sub { color: var(--muted); font-weight: 600; margin: 0 0 18px; }
+    .bar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+    .src { font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 8px; background: var(--stone); }
+    .src.live { background: #DDF0E4; color: #1E5E38; }
+    .btn { font: inherit; font-weight: 700; font-size: 14px; border: 2px solid var(--char); background: #fff; color: var(--char); border-radius: 10px; padding: 8px 14px; cursor: pointer; min-height: 40px; }
+    .btn.primary { background: var(--orange); border-color: var(--orange); }
+    .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 22px; }
+    .kpi { background: #fff; border: 1px solid var(--stone-2); border-radius: 14px; padding: 14px; }
+    .kpi b { display: block; font-size: 26px; letter-spacing: -0.02em; }
+    .kpi span { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+    .panel { background: #fff; border: 1px solid var(--stone-2); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+    .panel h2 { font-size: 20px; margin: 0 0 4px; letter-spacing: -0.01em; }
+    .panel .hint { font-size: 13px; color: var(--muted); font-weight: 600; margin: 0 0 14px; }
+    .heat-grid { display: grid; grid-template-columns: 420px 1fr; gap: 22px; align-items: start; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    select { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 10px; border: 2px solid var(--stone-2); border-radius: 10px; background: #fff; max-width: 100%; }
+    .heat-stage { position: relative; overflow: hidden; border-radius: 14px; background: var(--stone); }
+    .heat-inner { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .heat-inner iframe { border: 0; display: block; background: #fff; pointer-events: none; }
+    .heat-inner canvas { position: absolute; pointer-events: none; }
+    .legend { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 10px; }
+    .legend i { display: block; width: 140px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, rgba(0,90,255,.5), #00c853, #ffd600, #ff3d00); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 8px 8px; border-bottom: 2px solid var(--stone-2); white-space: nowrap; }
+    td { padding: 8px; border-bottom: 1px solid var(--stone); vertical-align: top; }
+    td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tr.pick { cursor: pointer; }
+    tr.pick:hover td { background: var(--warm); }
+    tr.sel td { background: var(--orange-soft); }
+    .scroll { overflow-x: auto; max-height: 460px; overflow-y: auto; }
+    .tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--stone); }
+    .tag.kiosk { background: #1F1D1B; color: #fff; }
+    .tag.phone { background: var(--orange); color: var(--char); }
+    .tag.yes { background: #DDF0E4; color: #1E5E38; }
+    .empty { padding: 26px; text-align: center; color: var(--muted); font-weight: 600; }
+    code { font-size: 12px; }
+    @media (max-width: 1000px) { .kpis { grid-template-columns: repeat(3, 1fr); } .heat-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .dash { padding: 16px; } .kpis { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><span class="mark">SRH</span><span><span class="brand-long">Campus Berlin </span><b>Wayfinding</b></span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="./">Home</a>
+    <a class="topnav-cta" href="kiosk.html">Open kiosk</a>
+  </nav>
+</header>
+<main class="dash">
+  <h1>Study data</h1>
+  <p class="sub">Anonymous sessions from the kiosk and the phone route. Times are UTC, in milliseconds.</p>
+  <div class="bar-row">
+    <span class="src" id="src">Loading…</span>
+    <button class="btn" id="refresh">Refresh</button>
+    <button class="btn primary" id="csv">Export CSV</button>
+    <button class="btn" id="json">Export JSON</button>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section class="panel">
+    <h2>Heat map</h2>
+    <p class="hint">Where people tapped, drawn over the real screen. Choose the device and the screen.</p>
+    <div class="heat-grid">
+      <div>
+        <div class="controls">
+          <select id="hm-device" aria-label="Device"><option value="kiosk">Kiosk</option><option value="phone">Phone</option></select>
+          <select id="hm-screen" aria-label="Screen"></select>
+        </div>
+        <div class="heat-stage" id="hm-stage"><div class="heat-inner" id="hm-inner"></div></div>
+        <div class="legend">Fewer taps <i></i> More taps · <span id="hm-count"></span></div>
+      </div>
+      <div>
+        <h2 style="font-size:16px">Buttons tapped</h2>
+        <p class="hint">For the device chosen on the left, all screens.</p>
+        <div class="scroll" id="buttons"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Sessions</h2>
+    <p class="hint">One row per session. A kiosk session continues on the phone after the QR scan. Click a row to see every recorded event.</p>
+    <div class="scroll" id="sessions"></div>
+  </section>
+
+  <section class="panel" id="detail-panel" hidden>
+    <h2 id="detail-title">Session events</h2>
+    <p class="hint">Every tap, screen and step in order. <code>t_utc</code> is the UTC time in milliseconds; <code>elapsed</code> counts from the start of the session.</p>
+    <div class="scroll" id="detail"></div>
+  </section>
+</main>
+<script src="dashboard.js?v=20261202c"></script>
+</body>
+</html>

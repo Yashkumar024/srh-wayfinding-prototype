@@ -768,3 +768,18 @@ section.block .row .caption { text-align: center; }
 .ki-foot { padding-bottom: 22px; gap: 14px; }
 .ki-lang { margin-top: 8px; }
 .ki-lang button { height: 40px; width: 64px; }
+
+/* Welcome screen: white "Let's go", calmer spacing */
+.ki-go { color: #fff; height: 76px; font-size: 27px; }
+.ki-go .arr { background: #fff; color: var(--orange-deep); }
+.ki-text { margin-top: 34px; }
+.ki-hello { margin-bottom: 14px; }
+.ki-sub { margin-top: 16px; font-size: 18px; }
+.ki-stage { padding-top: 22px; }
+.ki-foot { padding: 20px 24px 24px; gap: 18px; }
+.ki-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ki-steps li { flex-direction: column; text-align: center; gap: 6px; font-size: 13.5px; line-height: 1.25; }
+.ki-steps b { width: 26px; height: 26px; font-size: 13px; }
+.ki-lang { margin-top: 2px; }
+.ki-stage .greeter { width: 214px; }
+.ki-sun { width: 260px; height: 260px; bottom: -50px; }

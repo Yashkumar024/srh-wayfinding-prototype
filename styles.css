@@ -822,3 +822,15 @@ html[lang="de"] .k-hero h1 { font-size: 27px; }
 .k-hero + .k-reach .dest-btn .lbl small { font-size: 15px; font-weight: 600; color: rgba(255,255,255,.68); letter-spacing: 0; }
 .k-hero + .k-reach .help-btn { font-size: 16px; font-weight: 700; }
 .k-hero + .k-reach .help-btn small { font-size: 14px; font-weight: 600; }
+
+/* Roundtable fixes */
+.phone.real { overflow: visible; }
+.kiosk-foot { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 450px; }
+.h-sub { display: block; font-size: 17px; font-weight: 700; letter-spacing: 0; color: var(--muted); margin-top: 4px; }
+.k-route h1 .h-sub { font-size: 18px; }
+.p-eyebrow { margin: 4px 0 2px; }
+.p-title { margin-top: 0; }
+.stats .stat.wide { flex: 1.6; }
+.stats .stat b { font-size: 18px; line-height: 1.2; }
+.p-eyebrow { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.kiosk-foot { white-space: normal; text-wrap: balance; }

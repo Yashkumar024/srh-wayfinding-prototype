@@ -11,7 +11,7 @@ window.WFS = (function () {
       welcome: 'Welcome to <span>Campus Berlin</span>',
       hello: "Hi there!",
       introTitle: 'Welcome to <span>Campus Berlin</span>',
-      introSub: "Lost? No worries. I’ll show you the way to your room in three taps.",
+      introSub: "Lost? No worries. Pick a place and I’ll show you the way.",
       introSteps: ["Choose a place", "Scan the QR code", "Follow your phone"],
       go: "Let’s go",
       where: "Where would you like to go?",
@@ -33,7 +33,7 @@ window.WFS = (function () {
       welcome: 'Willkommen am <span>Campus Berlin</span>',
       hello: "Hallo!",
       introTitle: 'Willkommen am <span>Campus Berlin</span>',
-      introSub: "Verlaufen? Kein Problem. Ich zeige Ihnen den Weg in drei Schritten.",
+      introSub: "Verlaufen? Kein Problem. Wählen Sie ein Ziel, ich zeige Ihnen den Weg.",
       introSteps: ["Ziel wählen", "QR-Code scannen", "Dem Handy folgen"],
       go: "Los geht’s",
       where: "Wohin möchten Sie?",
@@ -100,13 +100,15 @@ window.WFS = (function () {
     const pts = r.map.path.map((p) => p.join(",")).join(" ");
     const end = r.map.path[r.map.path.length - 1];
     const d = byId(destId);
-    return `<svg viewBox="0 0 300 205" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrative schematic map, not to scale">
+    return `<svg viewBox="0 0 300 205" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of the route from the entrance">
       <rect width="300" height="205" fill="${wf ? "#f3f3f3" : "#EFEBE5"}"/>
       ${blocks.map((b) => `<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="5" fill="${blockFill}" stroke="${blockStroke}" stroke-width="1.5"/>`).join("")}
-      ${out ? `<rect x="7" y="5" width="186" height="176" rx="8" fill="${wf ? "#e9e9e9" : "#E6E0D8"}"/>
+      ${out ? `<rect x="7" y="5" width="186" height="176" rx="8" fill="${wf ? "#e9e9e9" : "#F7D9C4"}"/>
+        ${wf ? "" : [0,1,2,3,4,5].map((k) => `<rect x="7" y="${12 + k * 28}" width="186" height="14" fill="${k % 2 ? "#fff" : "#F26A21"}" opacity="${k % 2 ? .75 : .55}"/>`).join("")}
         <rect x="68" y="47" width="64" height="18" rx="5" fill="${wf ? "#444" : "#1F1D1B"}"/>
         <text x="100" y="60" text-anchor="middle" font-size="11" font-weight="800" font-family="Inter, Arial" fill="#fff">The Shed</text>` : ""}
-      ${out ? `<rect x="222" y="36" width="66" height="66" rx="5" fill="${wf ? "#e6e6e6" : "#fff"}" stroke="${wf ? "#888" : "#F26A21"}" stroke-width="2.5"/>
+      ${out ? `<rect x="222" y="36" width="66" height="66" rx="5" fill="${wf ? "#e6e6e6" : "#F26A21"}" stroke="${wf ? "#888" : "#C9541A"}" stroke-width="2.5"/>
+        ${wf ? "" : `<path d="M244 37v64M266 37v64M223 58h64M223 80h64" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>`}
         <text x="255" y="122" text-anchor="middle" font-size="11" font-weight="800" font-family="Inter, Arial" fill="#1F1D1B">${r.map.label}</text>` : ""}
       <polyline points="${pts}" fill="none" stroke="${route}" stroke-width="6" stroke-dasharray="${wf ? "6 5" : "0"}" stroke-linecap="round" stroke-linejoin="round"/>
       <circle cx="150" cy="192" r="8" fill="${wf ? "#fff" : "#1F1D1B"}" stroke="${wf ? "#222" : "#fff"}" stroke-width="3"/>
@@ -298,7 +300,7 @@ window.WFS = (function () {
   function kioskIntro({ lang = "en" } = {}) {
     const t = T[lang];
     return `<div class="kiosk k-intro" data-act="start">
-      <div class="k-bar">${wordmark}<div class="loc"><span class="dot"></span>${t.entrance}</div></div>
+      <div class="k-bar">${wordmark}</div>
       <div class="ki-text">
         <p class="ki-hello">${t.hello}</p>
         <h1>${t.introTitle}</h1>
@@ -346,17 +348,17 @@ window.WFS = (function () {
     const name = lang === "de" ? d.de : d.name;
     return `<div class="kiosk">
       <div class="k-top k-route">
-        <div class="k-bar" style="margin-top:-16px">${wordmark}<div class="loc"><span class="dot"></span>${t.entrance}</div></div>
+        <div class="k-bar" style="margin-top:-16px">${wordmark}</div>
         <div style="margin-top:14px" class="eyebrow">${t.routeTo}</div>
-        <h1 class="${name.length > 16 ? "long" : ""}"><span class="accent">${name}</span></h1>
-        <div class="map-wrap">${mapSVG(destId)}<span class="illus-tag">Illustrative route · not to scale</span></div>
+        <h1 class="${name.split(" · ")[0].length > 16 ? "long" : ""}"><span class="accent">${name.split(" · ")[0]}</span>${name.includes(" · ") ? `<small class="h-sub">${name.split(" · ").slice(1).join(" · ")}</small>` : ""}</h1>
+        <div class="map-wrap">${mapSVG(destId)}</div>
       </div>
       <div class="k-reach">
         <div class="qr-card">
           <div class="qr-box">${qrSVG(destId)}</div>
           <div class="qr-text"><div class="scan-ic">${icon.phone}</div><b>${t.scan}</b><p>${t.noApp}</p></div>
         </div>
-        <p class="phone-note">${needsChoice(destId) ? `<span class="sf-note">${icon.lift}${t.stepFree}</span>` : t.phoneNote}</p>
+        <p class="phone-note">${needsChoice(destId) ? `<span class="sf-note">${icon.lift}${t.stepFree}</span>` : ""}</p>
         <button class="back-btn" data-act="back">${icon.arrowL}${t.back}</button>
         ${kioskBottom(lang)}
         ${help ? helpSheet(lang) : ""}
@@ -421,23 +423,23 @@ window.WFS = (function () {
   function phoneOverview(destId, mode) {
     const d = byId(destId), r = routeOf(destId, mode);
     return phoneChrome(destId, `
-      <h1>Route to <span class="accent">${d.name}</span></h1>
+      <p class="eyebrow p-eyebrow">Route to</p><h1 class="p-title"><span class="accent">${d.name.split(" · ")[0]}</span>${d.name.includes(" · ") ? `<small class="h-sub">${d.name.split(" · ").slice(1).join(" · ")}</small>` : ""}</h1>
       <div class="start-row"><span class="dot"></span>You are at the university entrance</div>
       ${modeBadge(destId, mode)}
-      <div class="map-wrap">${mapSVG(destId)}<span class="illus-tag">Illustrative route · not to scale</span></div>
+      <div class="map-wrap">${mapSVG(destId)}</div>
       <div class="stats">
         <div class="stat"><b>${r.time}</b><span>walk</span></div>
-        <div class="stat"><b>${r.dist}</b><span>distance</span></div>
+        <div class="stat wide"><b>${r.dist}</b><span>route</span></div>
         <div class="stat"><b>${r.steps.length}</b><span>steps</span></div>
       </div>
       ${real ? `<ol class="step-preview" aria-label="All steps">${r.steps.map((st) => `<li>${st.text}</li>`).join("")}</ol>` : ""}
-      <div class="placeholder-note">${r.real ? `Real route with photos. ${r.credit} Map is schematic.` : "Time and distance are placeholder estimates."}</div>`,
+      <div class="placeholder-note">${r.real ? r.credit : "Time and distance are placeholder estimates."}</div>`,
       `<button class="p-btn primary" data-act="start">Start directions ${icon.arrowR}</button>`);
   }
 
   function progressHTML(i, n, realRoute = false) {
     return `<div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${i + 1}">
-      <div class="top"><span class="count">Step ${i + 1} <small>of ${n}</small></span>${realRoute ? '<span class="real-tag">Walked route</span>' : '<span class="illus-tag">Placeholder route</span>'}</div>
+      <div class="top"><span class="count">Step ${i + 1} <small>of ${n}</small></span>${realRoute ? '' : '<span class="illus-tag">Placeholder route</span>'}</div>
       <div class="bar">${Array.from({ length: n }, (_, k) => `<i class="${k < i ? "done" : k === i ? "now" : ""}"></i>`).join("")}</div>
     </div>`;
   }

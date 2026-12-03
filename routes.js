@@ -66,7 +66,7 @@ window.ROUTES = {
     // Real route: same outdoor walk as The Cube, then the lift to the 2nd floor of The Cube.
     real: true,
     credit: "Route photos taken on site.",
-    time: "~6 min", dist: "The Cube · 2nd floor",
+    time: "~6 min", dist: "~200 m + lift",
     map: { path: [[150, 192], [205, 192], [205, 69], [222, 69]], floor: "2", label: "The Cube", outside: true },
     steps: OUTDOOR_TO_CUBE.concat([
       { dir: "straight", text: "Walk past the stage, along the grey curtain, to the corridor at the back.", photo: "photos/cube-8.jpg", photoAlt: "Hall with chairs and a stage; a corridor opens at the back right beside a grey curtain" },
@@ -80,7 +80,7 @@ window.ROUTES = {
     // Real route with photos taken on site. Lift only: no photos of the stairs yet.
     real: true,
     credit: "Route and photos taken on site.",
-    time: "~3 min", dist: "lift to 5th floor",
+    time: "~3 min", dist: "by lift",
     map: { path: [[150, 192], [150, 110], [150, 55], [255, 55]], floor: "5" },
     steps: [
       { dir: "straight", text: "Walk past the reception desk to the glass door at the back.", photo: "photos/event-lift-1.jpg", photoAlt: "Entrance hall with the reception desk on the right and a glass door at the back" },
@@ -110,7 +110,7 @@ window.ROUTES = {
       { dir: "arrive",   text: "The open area with the “Service Hub” sign is your destination.", photo: "photos/service-9.jpg", photoAlt: "Open office area with desks and a “Service Hub” sign" },
     ],
     stepFree: {
-      time: "~3 min", dist: "lift to 1st floor",
+      time: "~3 min", dist: "by lift",
       steps: [
         { dir: "straight", text: "Walk through the café to the orange “Service Hub” sign.", photo: "photos/service-1.jpg", photoAlt: "Café with long tables; an orange “Service Hub” sign hangs at the far end" },
         { dir: "door",     text: "Go through the door under the “Service Hub” sign into the corridor.", photo: "photos/service-2.jpg", photoAlt: "Orange “Service Hub” sign above an open door" },

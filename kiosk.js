@@ -31,7 +31,7 @@
   function fit() {
     const k = stage.querySelector('.kiosk');
     if (!k) return;
-    const s = Math.min(window.innerWidth / 450, (window.innerHeight - 28) / 800);
+    const s = Math.min(window.innerWidth / 450, (window.innerHeight - 44) / 800);
     k.style.transform = `scale(${s})`;
     stage.style.width = `${450 * s}px`;
     stage.style.height = `${800 * s}px`;

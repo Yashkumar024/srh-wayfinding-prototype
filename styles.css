@@ -797,3 +797,5 @@ section.block .row .caption { text-align: center; }
 .k-hero + .k-reach .dest-btn { height: 54px; font-size: 20px; }
 .k-hero .floors { width: 150px; right: 26px; bottom: 18px; }
 .k-hero h1 { margin-top: 26px; }
+.k-hero .campus { position: absolute; right: 14px; bottom: 12px; width: 222px; height: auto; }
+.k-hero .campus { width: 204px; right: 12px; bottom: 14px; }

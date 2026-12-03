@@ -785,3 +785,15 @@ section.block .row .caption { text-align: center; }
 .ki-sun { width: 260px; height: 260px; bottom: -50px; }
 .ki-stage .greeter { width: 250px; }
 .ki-sun { width: 300px; height: 300px; bottom: -56px; }
+
+/* Kiosk destination list: more breathing room */
+.k-top.k-hero { height: 372px; }
+.k-hero h1 { margin-top: 30px; }
+.k-hero .floors { width: 178px; right: 22px; bottom: 22px; }
+.k-hero .here { bottom: 30px; max-width: 190px; }
+.k-hero + .k-reach { height: 428px; padding: 20px 26px 22px; }
+.k-hero + .k-reach .k-prompt { margin-bottom: 16px; }
+.k-hero + .k-reach .dest-list { gap: 13px; }
+.k-hero + .k-reach .dest-btn { height: 54px; font-size: 20px; }
+.k-hero .floors { width: 150px; right: 26px; bottom: 18px; }
+.k-hero h1 { margin-top: 26px; }

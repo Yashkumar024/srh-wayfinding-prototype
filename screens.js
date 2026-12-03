@@ -317,7 +317,6 @@ window.WFS = (function () {
         <div class="k-bar">${wordmark}<div class="loc"><span class="dot"></span>${t.entrance}</div></div>
         <h1>${t.welcome}</h1>
         ${floorsSVG()}
-        <span class="illus-tag">Illustrative</span>
         <div class="here"><span class="dot"></span>${t.here}</div>
       </div>
       <div class="k-reach">

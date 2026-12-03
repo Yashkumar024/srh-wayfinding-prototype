@@ -799,3 +799,14 @@ section.block .row .caption { text-align: center; }
 .k-hero h1 { margin-top: 26px; }
 .k-hero .campus { position: absolute; right: 14px; bottom: 12px; width: 222px; height: auto; }
 .k-hero .campus { width: 204px; right: 12px; bottom: 14px; }
+
+/* Kiosk destination list: one-line heading, roomier */
+.k-hero h1 { font-size: 31px; white-space: nowrap; margin-top: 30px; letter-spacing: -0.03em; }
+html[lang="de"] .k-hero h1 { font-size: 28px; }
+.k-hero .campus { width: 232px; right: 16px; bottom: 18px; }
+.k-hero .here { bottom: 34px; }
+.k-hero h1 { font-size: 30px; }
+html[lang="de"] .k-hero h1 { font-size: 27px; }
+.k-hero .here { top: 140px; bottom: auto; left: 26px; max-width: none; white-space: nowrap; padding: 9px 14px; font-size: 14px; }
+.k-hero .campus { width: 226px; left: 50%; right: auto; bottom: 14px; transform: translateX(-50%); }
+.k-hero .here { top: 146px; } .k-hero .campus { bottom: 10px; width: 220px; }

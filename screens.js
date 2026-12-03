@@ -201,7 +201,7 @@ window.WFS = (function () {
   /* Kiosk destination list: both buildings side by side, with their names */
   function campusSVG(lang = "en") {
     const place = (svg, x) => svg.replace('<svg class="bldg" viewBox="0 0 150 200"', `<svg x="${x}" y="0" width="150" height="200" viewBox="0 0 150 200"`);
-    const lbl = (x, t) => `<text x="${x}" y="218" text-anchor="middle" font-size="15" font-weight="800" font-family="Inter, Arial" fill="#1F1D1B">${t}</text>`;
+    const lbl = (x, t) => `<text x="${x}" y="218" text-anchor="middle" font-size="13" font-weight="700" font-family="Inter, Arial" fill="#7A736B" letter-spacing=".3">${t}</text>`;
     return `<svg class="campus" viewBox="0 0 300 226" role="img" aria-label="${lang === "de" ? "Zwei Gebäude: The Shed (Hauptgebäude) und The Cube" : "Two buildings: The Shed (main building) and The Cube"}">
       ${place(shedSVG(), 0)}${place(cubeSVG(), 150)}${lbl(68, "The Shed")}${lbl(225, "The Cube")}</svg>`;
   }
@@ -331,7 +331,7 @@ window.WFS = (function () {
         <p class="k-prompt">${t.where}</p>
         <div class="dest-list">
           ${D.map((d) => `<button class="dest-btn ${pressed === d.id ? "pressed" : ""}" data-act="select" data-v="${d.id}">
-            <span class="ic">${icon[d.icon]}</span><span class="lbl">${lang === "de" ? d.de : d.name}</span><span class="go">${icon.arrowR}</span></button>`).join("")}
+            <span class="ic">${icon[d.icon]}</span><span class="lbl">${(() => { const [n, ...r] = (lang === "de" ? d.de : d.name).split(" · "); return n + (r.length ? `<small>${r.join(" · ")}</small>` : ""); })()}</span><span class="go">${icon.arrowR}</span></button>`).join("")}
         </div>
         ${kioskBottom(lang)}
         ${help ? helpSheet(lang) : ""}

@@ -1206,11 +1206,6 @@ a.kcard { display: block; height: 150px; text-decoration: none; color: #fff; iso
 .p-cubi.party .c-body { animation: c-party 1.6s ease-in-out infinite; }
 @keyframes c-party { 0%, 60%, 100% { transform: none; } 20% { transform: translateY(-18px) rotate(-6deg); } 40% { transform: translateY(0) scale(1.05, .94); } }
 .confetti { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-.confetti i { position: absolute; top: -14px; left: calc(var(--k) * 7.1% + 2%); width: 8px; height: 13px; border-radius: 2px;
-  background: var(--orange); animation: c-fall 3.2s linear infinite; animation-delay: calc(var(--k) * -0.23s); }
-.confetti i:nth-child(3n) { background: #FFD24D; width: 7px; height: 7px; border-radius: 50%; }
-.confetti i:nth-child(3n+1) { background: #fff; }
-@keyframes c-fall { from { transform: translateY(0) rotate(0); } to { transform: translateY(560px) rotate(540deg); } }
 @media (prefers-reduced-motion: reduce) {
   .p-cards .kcard, .p-cubi.party .c-body, .confetti i, .p-bubble { animation: none; }
   .confetti { display: none; }
@@ -1253,3 +1248,26 @@ a.kcard.pressed .kc-go { background: var(--orange); }
 @keyframes p-draw { from { stroke-dashoffset: calc(var(--len) * 1px); } to { stroke-dashoffset: 0; } }
 .phone.enter .m-pin { animation-delay: 1.8s; }
 @media (prefers-reduced-motion: reduce) { .phone.enter .m-route.measured { animation: none; stroke-dasharray: none; } }
+
+/* ---------- Arrival confetti v2: colourful, mixed shapes, a burst then a fall ---------- */
+.confetti i { position: absolute; display: block; background: var(--c); width: calc(9px * var(--s)); height: calc(14px * var(--s)); border-radius: 2px; }
+.confetti .round { border-radius: 50%; height: calc(9px * var(--s)); }
+.confetti .strip { width: calc(4px * var(--s)); height: calc(20px * var(--s)); border-radius: 3px; }
+.confetti .tri { width: 0; height: 0; background: none; border-left: calc(6px * var(--s)) solid transparent; border-right: calc(6px * var(--s)) solid transparent; border-bottom: calc(11px * var(--s)) solid var(--c); }
+.confetti .cf { top: -24px; left: var(--x); animation: cf-fall var(--d) linear var(--w) infinite; }
+.confetti .cf > * { display: none; }
+@keyframes cf-fall {
+  0%   { transform: translate(0, 0) rotate(0) rotateY(0); }
+  25%  { transform: translate(var(--sway), 160px) rotate(calc(var(--r) * .25)) rotateY(180deg); }
+  50%  { transform: translate(calc(var(--sway) * -1), 320px) rotate(calc(var(--r) * .5)) rotateY(360deg); }
+  75%  { transform: translate(var(--sway), 480px) rotate(calc(var(--r) * .75)) rotateY(540deg); }
+  100% { transform: translate(0, 640px) rotate(var(--r)) rotateY(720deg); }
+}
+.confetti .burst { left: 50%; top: 34%; opacity: 0; animation: cf-burst 1.5s cubic-bezier(.15,.7,.3,1) .25s both; }
+@keyframes cf-burst {
+  0%   { opacity: 1; transform: translate(0, 0) scale(.3) rotate(0); }
+  60%  { opacity: 1; transform: translate(var(--bx), var(--by)) scale(1) rotate(var(--r)); }
+  100% { opacity: 0; transform: translate(var(--bx), calc(var(--by) + 90px)) scale(.9) rotate(calc(var(--r) + 120deg)); }
+}
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
+.arrive-hero h1, .arrive-hero .dname, .arrive-hero p { position: relative; z-index: 2; text-shadow: 0 2px 10px rgba(0,0,0,.45); }

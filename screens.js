@@ -606,13 +606,31 @@ window.WFS = (function () {
        <button class="p-btn primary" data-act="next">${i === n - 1 ? pt().arrivedBtn : pt().nextStep} ${icon.arrowR}</button>`);
   }
 
+  /* Arrival confetti: a burst from the middle, then a steady colourful fall.
+     Fixed pseudo-random values so every arrival looks lively but the same. */
+  const CONF_COL = ["#FF6B35", "#FFD23F", "#3BCEAC", "#4D9DE0", "#E15FED", "#FF4F79", "#FFFFFF", "#7BE36B"];
+  function confettiHTML() {
+    let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const shapes = ["rect", "round", "strip", "rect", "tri"];
+    let out = "";
+    for (let k = 0; k < 44; k++) {   // falling pieces
+      const sh = shapes[k % shapes.length];
+      out += `<i class="cf ${sh}" style="--x:${(rnd() * 100).toFixed(1)}%;--c:${CONF_COL[k % CONF_COL.length]};--s:${(0.7 + rnd() * 0.8).toFixed(2)};--d:${(2.6 + rnd() * 2.4).toFixed(2)}s;--w:${(-1 - rnd() * 5).toFixed(2)}s;--sway:${(14 + rnd() * 26).toFixed(0)}px;--r:${(360 + rnd() * 720).toFixed(0)}deg"></i>`;
+    }
+    for (let k = 0; k < 28; k++) {   // one burst when you arrive
+      const a = (k / 28) * Math.PI * 2 + rnd() * 0.3, dist = 90 + rnd() * 110;
+      out += `<i class="burst ${shapes[k % shapes.length]}" style="--c:${CONF_COL[(k * 3) % CONF_COL.length]};--bx:${(Math.cos(a) * dist).toFixed(0)}px;--by:${(Math.sin(a) * dist - 40).toFixed(0)}px;--r:${(rnd() * 540).toFixed(0)}deg;--s:${(0.8 + rnd() * 0.7).toFixed(2)}"></i>`;
+    }
+    return out;
+  }
+
   function phoneArrival(destId, mode) {
     const d = byId(destId), n = routeOf(destId, mode).steps.length;
     return phoneChrome(destId, `
       <div class="progress"><div class="top"><span class="count">${pt().step} ${n} <small>${pt().of} ${n} · ${pt().complete}</small></span></div>
         <div class="bar">${Array.from({ length: n }, () => '<i class="done"></i>').join("")}</div></div>
       <div class="arrive-hero" style="${d.card ? `--bg:url('${d.card}')` : ""}">
-        <div class="confetti" aria-hidden="true">${Array.from({ length: 14 }, (_, k) => `<i style="--k:${k}"></i>`).join("")}</div>
+        <div class="confetti" aria-hidden="true">${confettiHTML()}</div>
         ${pMascot(2, pt().yay, "party")}
         <h1>${pt().arrived}</h1><div class="dname">${dname(d)}</div>
         <p>${R[destId].real ? tr(R[destId].credit) : "This route is an illustrative placeholder. Final wording will use verified campus directions."}</p></div>`,

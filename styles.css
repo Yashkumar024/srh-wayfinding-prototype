@@ -1248,3 +1248,8 @@ a.kcard.pressed .kc-go { background: var(--orange); }
 @media (prefers-reduced-motion: reduce) {
   .phone.enter .p-body > *, .phone.enter .p-foot, .phone.enter .m-route, .phone.enter .m-pin, .start-row .dot, .pdh-photo img { animation: none; }
 }
+/* phone route line: draw with its real length so it works in Safari too */
+.phone.enter .m-route.measured { stroke-dasharray: calc(var(--len) * 1px); stroke-dashoffset: 0; animation: p-draw 1.4s .45s ease-in-out both; }
+@keyframes p-draw { from { stroke-dashoffset: calc(var(--len) * 1px); } to { stroke-dashoffset: 0; } }
+.phone.enter .m-pin { animation-delay: 1.8s; }
+@media (prefers-reduced-motion: reduce) { .phone.enter .m-route.measured { animation: none; stroke-dasharray: none; } }

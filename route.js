@@ -98,6 +98,14 @@
     // Same entrance as the kiosk: the new screen slides in (not on a language or Photos/Text switch)
     const key = [s.view, s.id, s.mode, s.i].join('|');
     if (key !== lastScreen) { const ph = app.querySelector('.phone'); if (ph) ph.classList.add('enter'); }
+    // Route line draws itself: use its measured length (iPhone Safari ignores pathLength for dashes)
+    const line = app.querySelector('.phone.enter .m-route');
+    if (line && line.getTotalLength) {
+      const len = Math.ceil(line.getTotalLength()) + 2;
+      line.removeAttribute('pathLength');
+      line.style.setProperty('--len', len);
+      line.classList.add('measured');
+    }
     lastScreen = key;
     if (window.WFA) {
       const n = s.id && s.view !== 'choice' ? W.routeOf(s.id, s.mode).steps.length : undefined;

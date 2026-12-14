@@ -114,7 +114,7 @@
     if (!b || busy) return;
     const a = b.dataset.act, v = b.dataset.v;
     if (a === 'stay') return;
-    // Tapping Cubi makes it jump for joy (no screen change)
+    // Tapping the mascot makes it jump for joy (no screen change)
     if (a === 'mascot') { b.classList.remove('jump'); void b.offsetWidth; b.classList.add('jump'); return; }
     // Let the pressed state show for a moment before moving on
     if ((a === 'select' || a === 'start') && !calm() && b.tagName === 'BUTTON') {

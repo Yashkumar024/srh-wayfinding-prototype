@@ -1093,3 +1093,8 @@ html[lang="de"] .k-hero h1 { font-size: 27px; }
 /* White sticker outline so Cubi reads on any photo, dark or light */
 .cubi { filter: drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 8px 10px rgba(0,0,0,.35)); }
 .cubi .c-shadow { display: none; }
+/* Mascot even bigger */
+.at-cubi { width: 236px; height: 220px; right: 2px; bottom: calc(100% - 10px); }
+.at-bubble { top: 18px; width: 170px; right: calc(100% - 14px); }
+.at-bubble b { font-size: 17px; }
+.at-bubble span { font-size: 14px; }

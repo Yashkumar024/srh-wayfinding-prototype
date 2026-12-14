@@ -11,7 +11,7 @@ window.WFS = (function () {
       welcome: 'Welcome to <span>SRH Berlin</span>',
       hello: "Hi there!",
       atTitle: 'Where are you<br>headed <span>today?</span>', atSub: "Tap a place. Your phone shows you the way, step by step.", seeMap: "See all places on the campus map",
-      cubiHi: "Hi, I’m Cubi!", cubiTap: "Tap a place and I’ll show you the way.",
+      cubiHi: "Tap a place!", cubiTap: "I’ll show you the way.",
       introTitle: 'Welcome to <span>Campus Berlin</span>',
       introSub: "Lost? No worries. Pick a place and I’ll show you the way.",
       introSteps: ["Choose a place", "Scan the QR code", "Follow your phone"],
@@ -36,7 +36,7 @@ window.WFS = (function () {
       welcome: 'Willkommen an der <span>SRH Berlin</span>',
       hello: "Hallo!",
       atTitle: 'Wohin geht’s<br><span>heute?</span>', atSub: "Ziel antippen. Ihr Handy zeigt Ihnen den Weg, Schritt für Schritt.", seeMap: "Alle Orte auf dem Campusplan",
-      cubiHi: "Hallo, ich bin Cubi!", cubiTap: "Tippen Sie auf ein Ziel, ich zeige Ihnen den Weg.",
+      cubiHi: "Ziel antippen!", cubiTap: "Ich zeige Ihnen den Weg.",
       introTitle: 'Willkommen am <span>Campus Berlin</span>',
       introSub: "Verlaufen? Kein Problem. Wählen Sie ein Ziel, ich zeige Ihnen den Weg.",
       introSteps: ["Ziel wählen", "QR-Code scannen", "Dem Handy folgen"],
@@ -305,7 +305,7 @@ window.WFS = (function () {
   }
 
   /* Kiosk: full-screen welcome (attract screen). Tap anywhere or "Let's go" to choose a destination. */
-  /* Cubi: the kiosk mascot, a small orange cube (like The Cube building) that waves, blinks and bounces */
+  /* The kiosk mascot (unnamed): a small orange cube (like The Cube building) that waves, blinks and bounces */
   function cubiSVG() {
     const ink = "#1F1D1B";
     return `<svg class="cubi" viewBox="0 0 150 140" aria-hidden="true">

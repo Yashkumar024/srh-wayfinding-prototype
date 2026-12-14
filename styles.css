@@ -1219,3 +1219,32 @@ a.kcard { display: block; height: 150px; text-decoration: none; color: #fff; iso
 /* overview: bubble sits above the mascot so it never covers the title */
 .p-dest-hero .p-bubble { right: 6px; top: -30px; }
 .p-dest-hero .p-bubble::after { right: 26px; top: auto; bottom: -7px; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }
+
+/* ---------- Phone animations, matched to the kiosk ---------- */
+/* each new screen slides in, piece by piece (same easing as the kiosk) */
+.phone.enter .p-body > * { animation: k-up .45s cubic-bezier(.2,.8,.2,1) both; }
+.phone.enter .p-body > :nth-child(2) { animation-delay: .06s; }
+.phone.enter .p-body > :nth-child(3) { animation-delay: .12s; }
+.phone.enter .p-body > :nth-child(4) { animation-delay: .18s; }
+.phone.enter .p-body > :nth-child(5) { animation-delay: .24s; }
+.phone.enter .p-body > :nth-child(n+6) { animation-delay: .3s; }
+.phone.enter .p-foot { animation: k-up .45s .2s cubic-bezier(.2,.8,.2,1) both; }
+/* map: the route draws itself from the entrance, then the pin drops in (as on the kiosk QR screen) */
+.phone.enter .m-route { animation: k-draw 1s .35s ease-out both; }
+.phone.enter .m-pin { animation: k-drop .45s 1.25s cubic-bezier(.3,1.6,.5,1) both; }
+/* "you are here" dot pings */
+.start-row .dot { animation: k-ping 2s ease-out infinite; }
+/* banner photo drifts slowly, like the photo cards */
+.pdh-photo { position: absolute; inset: 0; overflow: hidden; border-radius: 20px; }
+.pdh-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; animation: k-drift 14s ease-in-out infinite alternate; }
+/* pressed moment before the next screen */
+.phone.real .p-btn.pressed { transform: translateY(4px); box-shadow: 0 1px 0 var(--orange-deep); }
+.phone.real .p-btn.ghost.pressed { box-shadow: 0 1px 0 var(--char); }
+.phone.real .choice-btn.pressed { transform: translateY(4px); box-shadow: 0 1px 0 var(--orange-deep); background: var(--orange); color: var(--char); }
+.phone.real .choice-btn.pressed .ic, .phone.real .choice-btn.pressed small { color: var(--char); }
+a.kcard.pressed { transform: translateY(4px); box-shadow: 0 1px 0 #000, 0 0 0 4px var(--orange); }
+a.kcard.pressed img { transform: scale(1.06); }
+a.kcard.pressed .kc-go { background: var(--orange); }
+@media (prefers-reduced-motion: reduce) {
+  .phone.enter .p-body > *, .phone.enter .p-foot, .phone.enter .m-route, .phone.enter .m-pin, .start-row .dot, .pdh-photo img { animation: none; }
+}

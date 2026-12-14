@@ -546,7 +546,7 @@ window.WFS = (function () {
   function phoneOverview(destId, mode) {
     const d = byId(destId), r = routeOf(destId, mode);
     return phoneChrome(destId, `
-      <div class="p-dest-hero">${d.card ? `<img src="${d.card}" alt="">` : ""}
+      <div class="p-dest-hero">${d.card ? `<div class="pdh-photo"><img src="${d.card}" alt=""></div>` : ""}
         <div class="pdh-txt"><p class="eyebrow p-eyebrow">${pt().routeTo}</p><h1 class="p-title">${nameParts(d).n}${nameParts(d).sub ? `<small class="h-sub">${nameParts(d).sub}</small>` : ""}</h1></div>
         ${pMascot(1, pt().followMe)}</div>
       <div class="start-row"><span class="dot"></span>${pt().here}</div>

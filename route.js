@@ -83,7 +83,7 @@
     return W.phoneChrome(null, body);
   }
 
-  let lastHash = null;
+  let lastHash = null, lastScreen = null, busy = false;
   function render() {
     lastHash = location.hash;
     const s = parse();
@@ -95,6 +95,10 @@
     else if (s.view === 'step') { html = W.phoneStep(s.id, s.i, s.mode); title = `${t.tStep} ${s.i + 1} · ${nm}`; }
     else { html = W.phoneArrival(s.id, s.mode); title = `${t.tArrived} · ${nm}`; }
     app.innerHTML = html;
+    // Same entrance as the kiosk: the new screen slides in (not on a language or Photos/Text switch)
+    const key = [s.view, s.id, s.mode, s.i].join('|');
+    if (key !== lastScreen) { const ph = app.querySelector('.phone'); if (ph) ph.classList.add('enter'); }
+    lastScreen = key;
     if (window.WFA) {
       const n = s.id && s.view !== 'choice' ? W.routeOf(s.id, s.mode).steps.length : undefined;
       const path = [s.id, s.mode, s.view === 'step' ? s.i + 1 : null].filter(Boolean).join('/');
@@ -122,14 +126,22 @@
     setTimeout(() => sp.remove(), 650);
   });
 
+  // Photo cards are links: same pressed moment, then go
+  app.addEventListener('click', (e) => {
+    const c = e.target.closest('a.kcard');
+    if (!c || calm()) return;
+    e.preventDefault();
+    if (busy) return;
+    busy = true; c.classList.add('pressed');
+    setTimeout(() => { busy = false; location.hash = c.getAttribute('href'); }, 200);
+  });
+
   app.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]');
     if (!b) return;
-    // Tapping the mascot makes it jump (no screen change)
-    if (b.dataset.act === 'mascot') { b.classList.remove('jump'); void b.offsetWidth; b.classList.add('jump'); return; }
-    const s = parse();
-    const n = s.base ? W.routeOf(s.id, s.mode).steps.length : 0;
     const a = b.dataset.act;
+    // Tapping the mascot makes it jump (no screen change)
+    if (a === 'mascot') { b.classList.remove('jump'); void b.offsetWidth; b.classList.add('jump'); return; }
     if (a === 'view') { W.setStepView(b.dataset.v); render(); return; }
     if (a === 'lang') {
       setLang(b.dataset.v);
@@ -139,16 +151,26 @@
       if (again) again.focus({ preventScroll: true });
       return;
     }
-    else if (a === 'mode') location.hash = `#${s.id}/${b.dataset.v}`;
+    if (!['mode', 'choose', 'start', 'next', 'prev', 'done'].includes(a)) return;
+    // Like the kiosk: show the pressed button for a moment, then move to the next screen
+    if (calm()) { go(a, b); return; }
+    if (busy) return;
+    busy = true; b.classList.add('pressed');
+    setTimeout(() => { busy = false; go(a, b); }, 170);
+  });
+
+  function go(a, b) {
+    const s = parse();
+    const n = s.base ? W.routeOf(s.id, s.mode).steps.length : 0;
+    if (a === 'mode') location.hash = `#${s.id}/${b.dataset.v}`;
     else if (a === 'choose') location.hash = `#${s.id}`;
     else if (a === 'start') location.hash = `${s.base}/1`;
     else if (a === 'next') location.hash = s.i + 1 < n ? `${s.base}/${s.i + 2}` : `${s.base}/arrived`;
     else if (a === 'prev') location.hash = s.i > 0 ? `${s.base}/${s.i}` : s.base;
     else if (a === 'done') location.hash = '';
-    else return;
     // render straight away so every step is shown (and recorded) even with very fast taps
     if (location.hash !== lastHash) render();
-  });
+  }
 
   window.addEventListener('hashchange', () => { if (location.hash !== lastHash) render(); });
   render();

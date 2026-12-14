@@ -374,7 +374,7 @@ window.WFS = (function () {
         </div>
       </div>
       <div class="at-panel">
-        <div class="at-cubi" data-act="mascot" data-on="0" aria-hidden="true">
+        <div class="at-cubi cubi-host" data-act="mascot" data-on="0" aria-hidden="true">
           <div class="at-bubble"><b class="at-bubble-q">${nm(D[0]).split(" · ")[0]}?</b><span>${t.cubiTap}</span></div>
           ${cubiSVG()}
         </div>
@@ -426,8 +426,7 @@ window.WFS = (function () {
     const name = lang === "de" ? d.de : d.name;
     return `<div class="kiosk k-qr ${enter ? "enter" : ""}">
       <div class="k-top k-route">
-        <div class="k-bar" style="margin-top:-16px">${wordmark}</div>
-        <div style="margin-top:14px" class="eyebrow">${t.routeTo}</div>
+        <div style="margin-top:10px" class="eyebrow">${t.routeTo}</div>
         <h1 class="${name.split(" · ")[0].length > 16 ? "long" : ""}"><span class="accent">${name.split(" · ")[0]}</span>${name.includes(" · ") ? `<small class="h-sub">${name.split(" · ").slice(1).join(" · ")}</small>` : ""}</h1>
         <div class="map-wrap">${mapSVG(destId, { lang })}</div>
       </div>
@@ -450,7 +449,7 @@ window.WFS = (function () {
   let plang = "en";
   const setPhoneLang = (l) => { plang = l === "de" ? "de" : "en"; };
   const P = {
-    en: { routeTo: "Route to", here: "You are at the university entrance", walk: "walk", route: "route", steps: "steps",
+    en: { followMe: "Follow me!", yay: "We made it!", routeTo: "Route to", here: "You are at the university entrance", walk: "walk", route: "route", steps: "steps",
       start: "Start directions", allSteps: "All steps", step: "Step", of: "of", photos: "Photos", text: "Text", view: "Step view",
       next: "Next:", last: "This is the last step.", nextStep: "Next step", arrivedBtn: "I’ve arrived", prev: "Previous step",
       complete: "complete", arrived: "You’ve arrived", allDest: "All destinations", done: "Done",
@@ -461,7 +460,7 @@ window.WFS = (function () {
       badgeLift: "<b>Step-free route</b> · uses the lift", badgeStairs: "<b>Route with stairs</b>", change: "Change",
       scanTitle: "Scan the kiosk QR code", scanBody: "Open your phone camera and point it at the QR code on the kiosk screen.",
       language: "Language" },
-    de: { routeTo: "Route zu", here: "Sie sind am Eingang der Hochschule", walk: "zu Fuß", route: "Weg", steps: "Schritte",
+    de: { followMe: "Mir nach!", yay: "Geschafft!", routeTo: "Route zu", here: "Sie sind am Eingang der Hochschule", walk: "zu Fuß", route: "Weg", steps: "Schritte",
       start: "Wegbeschreibung starten", allSteps: "Alle Schritte", step: "Schritt", of: "von", photos: "Fotos", text: "Text", view: "Ansicht",
       next: "Als Nächstes:", last: "Das ist der letzte Schritt.", nextStep: "Nächster Schritt", arrivedBtn: "Ich bin da", prev: "Vorheriger Schritt",
       complete: "geschafft", arrived: "Sie sind angekommen", allDest: "Alle Ziele", done: "Fertig",
@@ -488,12 +487,15 @@ window.WFS = (function () {
   // real = true renders for an actual phone browser (no mock status bar or address bar)
   let real = false;
   const setReal = (v) => { real = !!v; };
+  // The mascot on the phone: same character and faces as the kiosk (data-on = face 0–3)
+  const pMascot = (face, bubble = "", cls = "") => `<div class="p-cubi cubi-host ${cls}" data-act="mascot" data-on="${face}" aria-hidden="true">${bubble ? `<div class="p-bubble">${bubble}</div>` : ""}${cubiSVG()}</div>`;
+
   function phoneChrome(destId, body, foot = "") {
     const d = destId ? byId(destId) : null;
     return `<div class="phone${real ? " real" : ""}">
       ${real ? "" : `<div class="p-status"><span>9:41</span><span class="icons"><i style="width:17px;height:10px"></i><i style="width:15px;height:10px;border-radius:50%"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div>
       <div class="p-url">${icon.lock} campus-route.example${d ? "/" + d.id : ""}</div>`}
-      <div class="p-head"><div class="wordmark"><span class="mark">SRH</span>${real ? "" : "Wayfinding"}</div>
+      <div class="p-head">${real ? "" : `<div class="wordmark"><span class="mark">SRH</span>Wayfinding</div>`}
         <div class="p-head-r">${d ? `<span class="dest-pill" title="${dname(d)}">${icon.pin}<span class="pill-txt">${nameParts(d).n}</span></span>` : ""}
         <div class="lang p-lang" role="group" aria-label="${pt().language}">
           <button data-act="lang" data-v="en" lang="en" aria-pressed="${plang === "en"}">EN</button>
@@ -526,7 +528,7 @@ window.WFS = (function () {
   function phoneAccessChoice(destId) {
     const d = byId(destId), r = R[destId], sf = r.stepFree;
     return phoneChrome(destId, `
-      <h1>${pt().choiceTitle}</h1>
+      <div class="p-ask"><h1>${pt().choiceTitle}</h1>${pMascot(3)}</div>
       <p class="choice-lede">${pt().choiceLede(nameParts(d).n)}</p>
       <div class="choice-list">
         <button class="choice-btn" data-act="mode" data-v="lift">
@@ -544,7 +546,9 @@ window.WFS = (function () {
   function phoneOverview(destId, mode) {
     const d = byId(destId), r = routeOf(destId, mode);
     return phoneChrome(destId, `
-      <p class="eyebrow p-eyebrow">${pt().routeTo}</p><h1 class="p-title"><span class="accent">${nameParts(d).n}</span>${nameParts(d).sub ? `<small class="h-sub">${nameParts(d).sub}</small>` : ""}</h1>
+      <div class="p-dest-hero">${d.card ? `<img src="${d.card}" alt="">` : ""}
+        <div class="pdh-txt"><p class="eyebrow p-eyebrow">${pt().routeTo}</p><h1 class="p-title">${nameParts(d).n}${nameParts(d).sub ? `<small class="h-sub">${nameParts(d).sub}</small>` : ""}</h1></div>
+        ${pMascot(1, pt().followMe)}</div>
       <div class="start-row"><span class="dot"></span>${pt().here}</div>
       ${modeBadge(destId, mode)}
       <div class="map-wrap">${mapSVG(destId, { lang: plang })}</div>
@@ -607,7 +611,9 @@ window.WFS = (function () {
     return phoneChrome(destId, `
       <div class="progress"><div class="top"><span class="count">${pt().step} ${n} <small>${pt().of} ${n} · ${pt().complete}</small></span></div>
         <div class="bar">${Array.from({ length: n }, () => '<i class="done"></i>').join("")}</div></div>
-      <div class="arrive-hero"><div class="check">${icon.check}</div>
+      <div class="arrive-hero" style="${d.card ? `--bg:url('${d.card}')` : ""}">
+        <div class="confetti" aria-hidden="true">${Array.from({ length: 14 }, (_, k) => `<i style="--k:${k}"></i>`).join("")}</div>
+        ${pMascot(2, pt().yay, "party")}
         <h1>${pt().arrived}</h1><div class="dname">${dname(d)}</div>
         <p>${R[destId].real ? tr(R[destId].credit) : "This route is an illustrative placeholder. Final wording will use verified campus directions."}</p></div>`,
       `<button class="p-btn ghost wide" data-act="done">${pt().allDest}</button>
@@ -615,5 +621,5 @@ window.WFS = (function () {
   }
 
   return { setReal, setPhoneLang, get phoneLang() { return plang; }, nameParts, routeUrl, D, R, T, byId, icon, dirSVG, mapSVG, floorsSVG, shedSVG, cubeSVG, qrSVG, setStepView, needsChoice, routeOf, phoneAccessChoice, wordmark, reachOverlay,
-    kioskWelcome, kioskIntro, greeterSVG, kioskQR, phoneChrome, phoneWaiting, phoneOverview, phoneStep, phoneArrival, progressHTML };
+    kioskWelcome, kioskIntro, greeterSVG, kioskQR, phoneChrome, phoneWaiting, phoneOverview, phoneStep, phoneArrival, progressHTML, cubiSVG };
 })();

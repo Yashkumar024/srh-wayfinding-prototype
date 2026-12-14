@@ -1057,7 +1057,7 @@ html[lang="de"] .k-hero h1 { font-size: 27px; }
 @keyframes c-wave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-22deg); } 75% { transform: rotate(12deg); } }
 @keyframes c-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
 @keyframes c-glow { 0%, 100% { fill: #FFD24D; } 50% { fill: #FFF1B8; } }
-.at-cubi.jump .c-body { animation: c-jump .7s cubic-bezier(.3,1.5,.5,1); }
+.cubi-host.jump .c-body { animation: c-jump .7s cubic-bezier(.3,1.5,.5,1); }
 @keyframes c-jump { 0% { transform: none; } 30% { transform: translateY(-26px) rotate(-8deg); } 60% { transform: translateY(0) scale(1.06, .92); } 100% { transform: none; } }
 /* Speech bubble to Cubi's left */
 .at-bubble { position: absolute; right: calc(100% - 6px); top: -4px; width: 176px; background: #fff; color: var(--char); border-radius: 16px; padding: 10px 12px;
@@ -1069,7 +1069,7 @@ html[lang="de"] .k-hero h1 { font-size: 27px; }
 /* the finger hint now comes from Cubi, so the caption moves left and stays clear of the bubble */
 .at-caption { top: -46px; }
 @media (prefers-reduced-motion: reduce) {
-  .cubi .c-body, .cubi .c-wave, .cubi .c-eyes, .cubi .c-bulb, .cubi .c-shadow, .at-cubi.jump .c-body, .at-bubble { animation: none; }
+  .cubi .c-body, .cubi .c-wave, .cubi .c-eyes, .cubi .c-bulb, .cubi .c-shadow, .cubi-host.jump .c-body, .at-bubble { animation: none; }
 }
 
 /* ---------- Destination screen: no top bar, bigger buildings, smaller help/language ---------- */
@@ -1106,28 +1106,28 @@ html[lang="de"] .k-hero h1 { font-size: 27px; }
 .at-bubble::after { top: 22px; }
 /* pointing arm swings to each place (0 top-left, 1 top-right, 2 bottom-left, 3 bottom-right) */
 .cubi .c-point { transform-origin: 33px 82px; transform: rotate(-64deg); transition: transform .7s cubic-bezier(.34,1.35,.5,1); }
-.at-cubi[data-on="1"] .c-point { transform: rotate(-112deg); }
-.at-cubi[data-on="2"] .c-point { transform: rotate(-78deg); }
-.at-cubi[data-on="3"] .c-point { transform: rotate(-99deg); }
+.cubi-host[data-on="1"] .c-point { transform: rotate(-112deg); }
+.cubi-host[data-on="2"] .c-point { transform: rotate(-78deg); }
+.cubi-host[data-on="3"] .c-point { transform: rotate(-99deg); }
 /* eyes follow the arm */
 .cubi .c-pupils { transition: transform .5s ease; transform: translate(-2.5px, 3px); }
-.at-cubi[data-on="1"] .c-pupils, .at-cubi[data-on="3"] .c-pupils { transform: translate(2.5px, 3px); }
+.cubi-host[data-on="1"] .c-pupils, .cubi-host[data-on="3"] .c-pupils { transform: translate(2.5px, 3px); }
 /* head tilts a little, curious */
 .cubi .c-tilt { transform-origin: 67px 112px; transition: transform .5s ease; transform: rotate(-4deg); }
-.at-cubi[data-on="1"] .c-tilt { transform: rotate(3deg); }
-.at-cubi[data-on="2"] .c-tilt { transform: none; }
-.at-cubi[data-on="3"] .c-tilt { transform: rotate(5deg); }
+.cubi-host[data-on="1"] .c-tilt { transform: rotate(3deg); }
+.cubi-host[data-on="2"] .c-tilt { transform: none; }
+.cubi-host[data-on="3"] .c-tilt { transform: rotate(5deg); }
 /* brows */
 .cubi .c-brow { transform-box: fill-box; transform-origin: center; transition: transform .35s ease; }
-.at-cubi[data-on="0"] .c-brow-l { transform: translateY(-6px) rotate(-10deg); }
-.at-cubi[data-on="1"] .c-brow { transform: translateY(-5px); }
-.at-cubi[data-on="2"] .c-brow { transform: translateY(-8px); }
-.at-cubi[data-on="3"] .c-brow-r { transform: translateY(-6px) rotate(10deg); }
-.at-cubi[data-on="3"] .c-brow-l { transform: translateY(1px) rotate(6deg); }
+.cubi-host[data-on="0"] .c-brow-l { transform: translateY(-6px) rotate(-10deg); }
+.cubi-host[data-on="1"] .c-brow { transform: translateY(-5px); }
+.cubi-host[data-on="2"] .c-brow { transform: translateY(-8px); }
+.cubi-host[data-on="3"] .c-brow-r { transform: translateY(-6px) rotate(10deg); }
+.cubi-host[data-on="3"] .c-brow-l { transform: translateY(1px) rotate(6deg); }
 /* mouths and the little ? ! ✦ marks */
 .cubi .c-mouth, .cubi .c-mark { opacity: 0; transition: opacity .25s ease; }
-.at-cubi[data-on="0"] .m0, .at-cubi[data-on="1"] .m1, .at-cubi[data-on="2"] .m2, .at-cubi[data-on="3"] .m3 { opacity: 1; }
-.at-cubi[data-on="0"] .k0, .at-cubi[data-on="1"] .k1, .at-cubi[data-on="2"] .k2, .at-cubi[data-on="3"] .k3 { opacity: 1; }
+.cubi-host[data-on="0"] .m0, .cubi-host[data-on="1"] .m1, .cubi-host[data-on="2"] .m2, .cubi-host[data-on="3"] .m3 { opacity: 1; }
+.cubi-host[data-on="0"] .k0, .cubi-host[data-on="1"] .k1, .cubi-host[data-on="2"] .k2, .cubi-host[data-on="3"] .k3 { opacity: 1; }
 .cubi .c-mark { transform-box: fill-box; transform-origin: center; animation: c-mark 1.6s ease-in-out infinite; }
 @keyframes c-mark { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(8deg); } }
 /* the waving hand now waves now and then, so the pointing stands out */
@@ -1139,23 +1139,83 @@ html[lang="de"] .k-hero h1 { font-size: 27px; }
 }
 /* Clearer left/right pointing: bigger swing, head and eyes lean the same way */
 .cubi .c-point { transform: rotate(-50deg); }
-.at-cubi[data-on="1"] .c-point { transform: rotate(-130deg); }
-.at-cubi[data-on="2"] .c-point { transform: rotate(-64deg); }
-.at-cubi[data-on="3"] .c-point { transform: rotate(-116deg); }
+.cubi-host[data-on="1"] .c-point { transform: rotate(-130deg); }
+.cubi-host[data-on="2"] .c-point { transform: rotate(-64deg); }
+.cubi-host[data-on="3"] .c-point { transform: rotate(-116deg); }
 .cubi .c-pupils { transform: translate(-3.5px, 3px); }
-.at-cubi[data-on="1"] .c-pupils, .at-cubi[data-on="3"] .c-pupils { transform: translate(3.5px, 3px); }
+.cubi-host[data-on="1"] .c-pupils, .cubi-host[data-on="3"] .c-pupils { transform: translate(3.5px, 3px); }
 .cubi .c-tilt { transform: rotate(-6deg); }
-.at-cubi[data-on="1"] .c-tilt { transform: rotate(5deg); }
-.at-cubi[data-on="2"] .c-tilt { transform: rotate(-4deg); }
-.at-cubi[data-on="3"] .c-tilt { transform: rotate(7deg); }
+.cubi-host[data-on="1"] .c-tilt { transform: rotate(5deg); }
+.cubi-host[data-on="2"] .c-tilt { transform: rotate(-4deg); }
+.cubi-host[data-on="3"] .c-tilt { transform: rotate(7deg); }
 /* Two pointing arms: left arm for the left-hand places, right arm for the right-hand ones */
 .cubi .c-point-r { transform-origin: 101px 82px; transform: rotate(60deg); opacity: 0; transition: transform .7s cubic-bezier(.34,1.35,.5,1), opacity .25s ease; }
 .cubi .c-wave { transition: opacity .25s ease; }
 .cubi .c-finger { transition: opacity .25s ease; }
-.at-cubi[data-on="1"] .c-point-r { opacity: 1; transform: rotate(56deg); }
-.at-cubi[data-on="3"] .c-point-r { opacity: 1; transform: rotate(74deg); }
-.at-cubi[data-on="1"] .c-wave, .at-cubi[data-on="3"] .c-wave { opacity: 0; }
+.cubi-host[data-on="1"] .c-point-r { opacity: 1; transform: rotate(56deg); }
+.cubi-host[data-on="3"] .c-point-r { opacity: 1; transform: rotate(74deg); }
+.cubi-host[data-on="1"] .c-wave, .cubi-host[data-on="3"] .c-wave { opacity: 0; }
 /* while the right arm points, the left one hangs relaxed */
-.at-cubi[data-on="1"] .c-point, .at-cubi[data-on="3"] .c-point { transform: rotate(-104deg); }
-.at-cubi[data-on="1"] .c-finger, .at-cubi[data-on="3"] .c-finger { opacity: 0; }
+.cubi-host[data-on="1"] .c-point, .cubi-host[data-on="3"] .c-point { transform: rotate(-104deg); }
+.cubi-host[data-on="1"] .c-finger, .cubi-host[data-on="3"] .c-finger { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .cubi .c-point-r { transition: none; } }
+
+/* ---------- Phone: same vibe as the kiosk ---------- */
+/* warm peach sky at the top of every phone screen */
+.phone.real { background: linear-gradient(180deg, #FFF6EF 0, #FDE6D6 240px, var(--warm) 440px) no-repeat, var(--warm); }
+.phone.real .p-head { justify-content: flex-end; }
+/* mascot on the phone */
+.p-cubi { position: relative; flex: none; width: 116px; height: 102px; cursor: pointer; }
+.p-cubi .cubi { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 6px 8px rgba(0,0,0,.2)); }
+.p-cubi .c-shadow { display: none; }
+.p-ask { display: flex; align-items: flex-end; gap: 6px; }
+.p-ask h1 { flex: 1; min-width: 0; }
+.p-ask .p-cubi { margin: -6px -8px 6px 0; }
+.p-hello { align-items: center; margin-bottom: 4px; }
+.p-hello .start-row { margin-top: 0; }
+.p-bubble { position: absolute; right: calc(100% - 10px); top: 4px; white-space: nowrap; background: #fff; color: var(--char); font-size: 14px; font-weight: 900;
+  padding: 7px 11px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,.22); animation: c-pop .5s .3s cubic-bezier(.3,1.5,.5,1) both; }
+.p-bubble::after { content: ""; position: absolute; right: -7px; top: 10px; border: 8px solid transparent; border-left-color: #fff; border-right: 0; }
+/* destination list: the kiosk's photo cards */
+.p-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 6px 0 4px; }
+a.kcard { display: block; height: 150px; text-decoration: none; color: #fff; isolation: isolate; }
+.p-cards .kcard { animation: k-pop .5s cubic-bezier(.2,.9,.25,1.15) both; animation-delay: calc(var(--i, 0) * 80ms + 80ms); }
+.p-cards .kcard:active { transform: translateY(4px); box-shadow: 0 1px 0 #000, 0 0 0 4px var(--orange); }
+/* route overview: photo of the place with the title on it, mascot says "Follow me!" */
+.p-dest-hero { position: relative; height: 172px; margin: 2px 0 14px; border-radius: 20px; overflow: visible; background: var(--char); box-shadow: 0 5px 0 #000; isolation: isolate; }
+.p-dest-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+.p-dest-hero::after { content: ""; position: absolute; inset: 0; border-radius: 20px; background: linear-gradient(180deg, rgba(20,18,16,.05) 25%, rgba(20,18,16,.85) 100%); }
+.pdh-txt { position: absolute; z-index: 1; left: 16px; right: 120px; bottom: 14px; color: #fff; }
+.pdh-txt .p-eyebrow { color: rgba(255,255,255,.85); margin: 0 0 2px; }
+.pdh-txt .p-title { color: #fff; margin: 0; font-size: 30px; }
+.pdh-txt .h-sub { color: rgba(255,255,255,.85); }
+.p-dest-hero .p-cubi { position: absolute; z-index: 2; right: -6px; bottom: -14px; }
+/* pressable buttons, like the kiosk */
+.phone.real .p-btn { position: relative; overflow: hidden; transition: transform .12s ease, box-shadow .12s ease; }
+.phone.real .p-btn.primary { box-shadow: 0 5px 0 var(--orange-deep); }
+.phone.real .p-btn.ghost { box-shadow: 0 4px 0 var(--char); }
+.phone.real .p-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--orange-deep); }
+.phone.real .p-btn.ghost:active { box-shadow: 0 1px 0 var(--char); }
+.phone.real .choice-btn { position: relative; overflow: hidden; box-shadow: 0 5px 0 #000; transition: transform .12s ease, box-shadow .12s ease; }
+.phone.real .choice-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--orange-deep); }
+/* arrival: the place's photo, a celebrating mascot and confetti */
+.arrive-hero { position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(180deg, rgba(20,18,16,.55), rgba(20,18,16,.88)), var(--bg, none) center / cover, var(--char); }
+.arrive-hero .p-cubi { width: 150px; height: 132px; margin: 0 auto 6px; z-index: 2; }
+.arrive-hero .p-cubi .p-bubble { right: auto; left: calc(100% - 10px); }
+.arrive-hero .p-cubi .p-bubble::after { right: auto; left: -7px; border-left-color: transparent; border-right: 8px solid #fff; border-left: 0; }
+.p-cubi.party .c-body { animation: c-party 1.6s ease-in-out infinite; }
+@keyframes c-party { 0%, 60%, 100% { transform: none; } 20% { transform: translateY(-18px) rotate(-6deg); } 40% { transform: translateY(0) scale(1.05, .94); } }
+.confetti { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.confetti i { position: absolute; top: -14px; left: calc(var(--k) * 7.1% + 2%); width: 8px; height: 13px; border-radius: 2px;
+  background: var(--orange); animation: c-fall 3.2s linear infinite; animation-delay: calc(var(--k) * -0.23s); }
+.confetti i:nth-child(3n) { background: #FFD24D; width: 7px; height: 7px; border-radius: 50%; }
+.confetti i:nth-child(3n+1) { background: #fff; }
+@keyframes c-fall { from { transform: translateY(0) rotate(0); } to { transform: translateY(560px) rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .p-cards .kcard, .p-cubi.party .c-body, .confetti i, .p-bubble { animation: none; }
+  .confetti { display: none; }
+}
+.pdh-txt .p-title { overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; line-height: 1.02; }
+/* overview: bubble sits above the mascot so it never covers the title */
+.p-dest-hero .p-bubble { right: 6px; top: -30px; }
+.p-dest-hero .p-bubble::after { right: 26px; top: auto; bottom: -7px; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }

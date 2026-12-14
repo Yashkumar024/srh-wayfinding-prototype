@@ -59,10 +59,11 @@
   function listScreen() {
     const t = L[lang];
     const body = `
-      <h1>${t.where}</h1>
-      <p class="start-row"><span class="dot"></span>${t.here}</p>
-      <div class="phone-dest-list">
-        ${W.D.map((d) => `<a class="dest-btn" href="#${d.id}"><span class="ic">${W.icon[d.icon]}</span><span class="lbl">${W.nameParts(d).n}${t.sub[d.id] ? `<small>${t.sub[d.id]}</small>` : ''}</span><span class="go">${W.icon.arrowR}</span></a>`).join('')}
+      <div class="p-ask p-hello"><div><h1>${t.where}</h1>
+        <p class="start-row"><span class="dot"></span>${t.here}</p></div>
+        <div class="p-cubi cubi-host" data-act="mascot" data-on="0" aria-hidden="true">${W.cubiSVG()}</div></div>
+      <div class="p-cards">
+        ${W.D.map((d, i) => `<a class="kcard" href="#${d.id}" style="--i:${i}">${d.card ? `<img src="${d.card}" alt="">` : ''}<span class="kc-ic" aria-hidden="true">${W.icon[d.icon]}</span><span class="kc-go" aria-hidden="true">${W.icon.arrowR}</span><span class="kc-txt"><b>${W.nameParts(d).n}</b>${t.sub[d.id] ? `<small>${t.sub[d.id]}</small>` : ''}</span></a>`).join('')}
       </div>
       <h2 class="bldg-title">${t.two}</h2>
       <div class="bldg-cards">
@@ -108,9 +109,24 @@
     if (focusEl) { focusEl.setAttribute('tabindex', '-1'); focusEl.focus({ preventScroll: true }); }
   }
 
+  // Same touch feedback as the kiosk: a ripple from the finger on buttons and cards
+  const calm = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  app.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('button, a.kcard');
+    if (!b || calm()) return;
+    const r = b.getBoundingClientRect(), size = Math.max(r.width, r.height) * 2.2;
+    const sp = document.createElement('span');
+    sp.className = 'rpl';
+    sp.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+    b.appendChild(sp);
+    setTimeout(() => sp.remove(), 650);
+  });
+
   app.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]');
     if (!b) return;
+    // Tapping the mascot makes it jump (no screen change)
+    if (b.dataset.act === 'mascot') { b.classList.remove('jump'); void b.offsetWidth; b.classList.add('jump'); return; }
     const s = parse();
     const n = s.base ? W.routeOf(s.id, s.mode).steps.length : 0;
     const a = b.dataset.act;

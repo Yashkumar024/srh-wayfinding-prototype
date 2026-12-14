@@ -10,6 +10,7 @@ window.WFS = (function () {
     en: {
       welcome: 'Welcome to <span>Campus Berlin</span>',
       hello: "Hi there!",
+      atTitle: 'Where are you<br>headed <span>today?</span>', atSub: "Tap a place. Your phone shows you the way, step by step.", seeMap: "See all places on the campus map",
       introTitle: 'Welcome to <span>Campus Berlin</span>',
       introSub: "Lost? No worries. Pick a place and I’ll show you the way.",
       introSteps: ["Choose a place", "Scan the QR code", "Follow your phone"],
@@ -33,6 +34,7 @@ window.WFS = (function () {
     de: {
       welcome: 'Willkommen am <span>Campus Berlin</span>',
       hello: "Hallo!",
+      atTitle: 'Wohin geht’s<br><span>heute?</span>', atSub: "Ziel antippen. Ihr Handy zeigt Ihnen den Weg, Schritt für Schritt.", seeMap: "Alle Orte auf dem Campusplan",
       introTitle: 'Willkommen am <span>Campus Berlin</span>',
       introSub: "Verlaufen? Kein Problem. Wählen Sie ein Ziel, ich zeige Ihnen den Weg.",
       introSteps: ["Ziel wählen", "QR-Code scannen", "Dem Handy folgen"],
@@ -301,25 +303,31 @@ window.WFS = (function () {
   }
 
   /* Kiosk: full-screen welcome (attract screen). Tap anywhere or "Let's go" to choose a destination. */
+  /* Kiosk: attract screen. A slideshow of the real places with the four destinations right under it:
+     one tap on a place goes straight to its QR code. kiosk.js turns the slides and moves the tap hint. */
+  const SLIDE = { cube: "photos/cube-9.jpg", lib: "photos/lib-4.jpg", event: "photos/event-lift-8.jpg", service: "photos/service-9.jpg" };
   function kioskIntro({ lang = "en" } = {}) {
     const t = T[lang];
-    return `<div class="kiosk k-intro" data-act="start">
-      <div class="k-bar">${wordmark}</div>
-      <div class="ki-text">
-        <p class="ki-hello">${t.hello}</p>
-        <h1>${t.introTitle}</h1>
-        <p class="ki-sub">${t.introSub}</p>
-      </div>
-      <div class="ki-stage">
-        <div class="ki-sun"></div>
-        ${greeterSVG(lang, { bubble: false })}
-      </div>
-      <div class="ki-foot">
-        <button class="ki-go" data-act="start">${t.go}<span class="arr">${icon.arrowR}</span></button>
-        <div class="lang ki-lang" role="group" aria-label="Language">
+    const nm = (d) => (lang === "de" ? d.de : d.name);
+    return `<div class="kiosk k-attract" data-act="start">
+      <div class="at-slides" aria-hidden="true">${D.map((d, i) => `<div class="at-slide ${i === 0 ? "on" : ""}" style="background-image:url('${SLIDE[d.id] || d.card}')"></div>`).join("")}</div>
+      <div class="at-shade" aria-hidden="true"></div>
+      <div class="k-bar at-bar">${wordmark}
+        <div class="lang" role="group" aria-label="Language">
           <button data-act="lang" data-v="en" aria-pressed="${lang === "en"}">EN</button>
           <button data-act="lang" data-v="de" aria-pressed="${lang === "de"}">DE</button>
         </div>
+      </div>
+      <div class="at-panel">
+        <div class="at-caption" aria-hidden="true"><span class="dot"></span><span class="at-cap-t">${nm(D[0])}</span></div>
+        <p class="ki-hello">${t.hello}</p>
+        <h1>${t.atTitle}</h1>
+        <p class="at-sub">${t.atSub}</p>
+        <div class="at-dests" data-on="0">
+          ${D.map((d, i) => `<button class="at-dest ${i === 0 ? "on" : ""}" data-act="select" data-v="${d.id}" data-cap="${nm(d)}"><span class="ic">${icon[d.icon]}</span><span class="nm">${nm(d).split(" · ")[0]}</span></button>`).join("")}
+          <span class="at-hand" aria-hidden="true"><span class="ring"></span>${icon.hand}</span>
+        </div>
+        <button class="at-map" data-act="start">${t.seeMap}<span class="arr">${icon.arrowR}</span></button>
       </div>
     </div>`;
   }

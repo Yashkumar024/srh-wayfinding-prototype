@@ -9,7 +9,7 @@
   const stage = document.getElementById('stage');
   const IDLE_MS = 60000;
   const st = { screen: 'intro', dest: null, lang: 'en', help: false, bldg: null };
-  let lastScreen = null, busy = false;
+  let lastScreen = null, busy = false, slideTimer = null;
   const calm = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   let idle, warnTimer, countdown, focusOnRender = false;
   const WARN_MS = 15000;
@@ -52,11 +52,30 @@
       : W.kioskQR(st.dest, { lang: st.lang, help: st.help, enter });
     document.documentElement.lang = st.lang;
     fit();
+    startSlides();
     // Move focus to the new screen's heading (or the help dialog) so screen readers and keyboards follow along
     const f = stage.querySelector(st.help ? '.help-sheet h2' : 'h1');
     if (f && focusOnRender) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
     focusOnRender = true;
     A.screen(st.screen === 'qr' ? `kiosk:qr:${st.dest}` : `kiosk:${st.screen}`, { route: st.dest || undefined, help: st.help || undefined });
+  }
+
+  // Attract screen: every 4 s show the next place, highlight its button and move the tap hint to it
+  function startSlides() {
+    clearInterval(slideTimer); slideTimer = null;
+    const k = stage.querySelector('.k-attract');
+    if (!k || calm()) return;
+    const slides = k.querySelectorAll('.at-slide'), dests = k.querySelectorAll('.at-dest');
+    const grid = k.querySelector('.at-dests'), cap = k.querySelector('.at-caption'), capT = k.querySelector('.at-cap-t');
+    let i = 0;
+    slideTimer = setInterval(() => {
+      i = (i + 1) % slides.length;
+      slides.forEach((el, n) => el.classList.toggle('on', n === i));
+      dests.forEach((el, n) => el.classList.toggle('on', n === i));
+      grid.dataset.on = String(i);
+      cap.classList.add('fade');
+      setTimeout(() => { capT.textContent = dests[i].dataset.cap; cap.classList.remove('fade'); }, 350);
+    }, 4000);
   }
 
   // Keep the 9:16 design (450 × 800) and scale it to fill the screen height.
@@ -77,6 +96,7 @@
 
   // Touch feedback: a ripple spreads from the finger on any button
   stage.addEventListener('pointerdown', (e) => {
+    if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
     const b = e.target.closest('button');
     if (!b || calm()) return;
     const r = b.getBoundingClientRect(), k = r.width / b.offsetWidth || 1; // the kiosk is scaled

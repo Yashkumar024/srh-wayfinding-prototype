@@ -994,3 +994,52 @@ html[lang="de"] .k-hero h1 { font-size: 27px; }
 /* Keep each card's layers inside the card, so the help sheet and idle warning always cover them */
 .kcard { isolation: isolate; }
 .k-reach .help-sheet { z-index: 5; }
+
+/* ---------- Kiosk attract screen: real places, one tap away ---------- */
+.k-attract { background: var(--char); padding: 0; cursor: pointer; }
+.at-slides { position: absolute; inset: 0; overflow: hidden; }
+.at-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transform: scale(1.08); transition: opacity 1.1s ease; }
+.at-slide.on { opacity: 1; animation: at-kb 7s ease-out both; }
+@keyframes at-kb { from { transform: scale(1.16); } to { transform: scale(1.03); } }
+.at-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,18,16,.6) 0%, rgba(20,18,16,0) 20%, rgba(20,18,16,0) 36%, rgba(20,18,16,.5) 50%); pointer-events: none; }
+.k-attract .at-bar { position: relative; z-index: 2; margin: 0; padding: 0 20px; height: 70px; border-bottom: 0; }
+.k-attract .at-bar .wordmark { color: #fff; }
+.k-attract .at-bar .lang { height: 52px; background: rgba(255,255,255,.94); border-color: transparent; }
+.at-panel { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; background: #fff; color: var(--char); border-radius: 28px 28px 0 0; padding: 22px 22px 22px; box-shadow: 0 -14px 34px rgba(0,0,0,.3); cursor: default; }
+.at-caption { position: absolute; left: 20px; top: -50px; display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 40px);
+  background: rgba(20,18,16,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; font-size: 14px; font-weight: 700; padding: 8px 14px 8px 12px; border-radius: 999px; transition: opacity .35s ease; }
+.at-caption.fade { opacity: 0; }
+.at-caption .dot { animation: k-ping 2s ease-out infinite; }
+.at-panel .ki-hello { margin: 0 0 10px; font-size: 16px; padding: 5px 13px; }
+.at-panel h1 { font-size: 40px; line-height: 1.02; letter-spacing: -0.03em; font-weight: 900; margin: 0; }
+.at-panel h1 span { color: var(--orange-deep); }
+.at-sub { font-size: 17px; line-height: 1.35; font-weight: 600; color: var(--char-2); margin: 10px 0 16px; }
+.at-dests { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.at-dest { position: relative; overflow: hidden; height: 62px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 10px; border: 0; border-radius: 14px;
+  background: var(--stone); color: var(--char); font: inherit; font-size: 17px; font-weight: 800; text-align: left; cursor: pointer;
+  box-shadow: 0 4px 0 var(--stone-2); transition: background-color .35s ease, color .35s ease, transform .12s ease, box-shadow .12s ease; }
+.at-dest .ic { width: 36px; height: 36px; padding: 7px; box-sizing: border-box; border-radius: 10px; background: #fff; color: var(--orange-deep); flex: none; transition: background-color .35s ease, color .35s ease; }
+.at-dest .ic svg { width: 100%; height: 100%; display: block; }
+.at-dest .nm { line-height: 1.1; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+.at-dest.on { background: var(--char); color: #fff; box-shadow: 0 4px 0 #000; }
+.at-dest.on .ic { background: var(--orange); color: var(--char); }
+.at-dest:active, .at-dest.pressed { transform: translateY(3px); box-shadow: 0 1px 0 var(--orange-deep); background: var(--orange); color: var(--char); }
+.at-map { position: relative; overflow: hidden; margin-top: 14px; width: 100%; height: 56px; border-radius: 14px; border: 2px solid var(--char); background: #fff; color: var(--char);
+  font: inherit; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; box-shadow: 0 4px 0 var(--stone-2); }
+.at-map:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--stone-2); }
+.at-map .arr { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--orange); color: var(--char); }
+.at-map .arr svg { width: 16px; height: 16px; }
+/* A finger glides to the highlighted place and taps it */
+.at-hand { position: absolute; z-index: 3; width: 46px; height: 46px; pointer-events: none; left: calc(50% - 52px); top: 26px; transition: left .7s cubic-bezier(.4,0,.2,1), top .7s cubic-bezier(.4,0,.2,1); }
+.at-dests[data-on="1"] .at-hand { left: calc(100% - 52px); }
+.at-dests[data-on="2"] .at-hand { top: 98px; }
+.at-dests[data-on="3"] .at-hand { left: calc(100% - 52px); top: 98px; }
+.at-hand svg { position: relative; width: 46px; height: 46px; fill: #fff; stroke: var(--char); stroke-width: 1.8; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); animation: at-press 2.2s ease-in-out infinite; transform-origin: 30% 20%; }
+.at-hand .ring { position: absolute; left: 4px; top: -4px; width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--orange); opacity: 0; animation: at-ring 2.2s ease-out infinite; }
+@keyframes at-press { 0%, 100% { transform: translate(4px, 6px); } 40% { transform: translate(0, 0) scale(.92); } 55% { transform: translate(0, 0) scale(.92); } }
+@keyframes at-ring { 0%, 38% { opacity: 0; transform: scale(.4); } 45% { opacity: 1; } 80%, 100% { opacity: 0; transform: scale(1.8); } }
+@media (prefers-reduced-motion: reduce) {
+  .at-slide, .at-slide.on, .at-hand svg, .at-hand .ring, .at-caption .dot { animation: none; transition: none; }
+  .at-slide.on { transform: none; }
+  .at-hand { display: none; }
+}

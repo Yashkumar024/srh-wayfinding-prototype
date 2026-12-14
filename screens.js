@@ -11,7 +11,7 @@ window.WFS = (function () {
       welcome: 'Welcome to <span>SRH Berlin</span>',
       hello: "Hi there!",
       atTitle: 'Where are you<br>headed <span>today?</span>', atSub: "Tap a place. Your phone shows you the way, step by step.", seeMap: "See all places on the campus map",
-      cubiHi: "Tap a place!", cubiTap: "I’ll show you the way.",
+      cubiTap: "Tap it and I’ll show you the way.",
       introTitle: 'Welcome to <span>Campus Berlin</span>',
       introSub: "Lost? No worries. Pick a place and I’ll show you the way.",
       introSteps: ["Choose a place", "Scan the QR code", "Follow your phone"],
@@ -36,7 +36,7 @@ window.WFS = (function () {
       welcome: 'Willkommen an der <span>SRH Berlin</span>',
       hello: "Hallo!",
       atTitle: 'Wohin geht’s<br><span>heute?</span>', atSub: "Ziel antippen. Ihr Handy zeigt Ihnen den Weg, Schritt für Schritt.", seeMap: "Alle Orte auf dem Campusplan",
-      cubiHi: "Ziel antippen!", cubiTap: "Ich zeige Ihnen den Weg.",
+      cubiTap: "Antippen, ich zeige Ihnen den Weg.",
       introTitle: 'Willkommen am <span>Campus Berlin</span>',
       introSub: "Verlaufen? Kein Problem. Wählen Sie ein Ziel, ich zeige Ihnen den Weg.",
       introSteps: ["Ziel wählen", "QR-Code scannen", "Dem Handy folgen"],
@@ -308,31 +308,51 @@ window.WFS = (function () {
   /* The kiosk mascot (unnamed): a small orange cube (like The Cube building) that waves, blinks and bounces */
   function cubiSVG() {
     const ink = "#1F1D1B";
-    return `<svg class="cubi" viewBox="0 0 150 140" aria-hidden="true">
-      <ellipse class="c-shadow" cx="72" cy="134" rx="36" ry="5" fill="rgba(0,0,0,.28)"/>
+    // Faces (shown by CSS from data-on on .at-cubi): 0 one brow up + "o" mouth, 1 both brows up + smile,
+    // 2 wide "wow" mouth + "!", 3 head tilt + wry mouth + "?"
+    return `<svg class="cubi" viewBox="-14 -6 168 148" overflow="visible" aria-hidden="true">
       <g class="c-body">
         <rect x="52" y="112" width="11" height="18" rx="5" fill="${ink}"/><rect x="80" y="112" width="11" height="18" rx="5" fill="${ink}"/>
         <ellipse cx="56" cy="130" rx="9" ry="4.5" fill="${ink}"/><ellipse cx="87" cy="130" rx="9" ry="4.5" fill="${ink}"/>
-        <line x1="72" y1="32" x2="72" y2="16" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
-        <circle class="c-bulb" cx="72" cy="13" r="6" fill="#FFD24D" stroke="${ink}" stroke-width="2.5"/>
-        <polygon points="34,44 48,30 116,30 102,44" fill="#FF8D52" stroke="#FF8D52" stroke-width="8" stroke-linejoin="round"/>
-        <polygon points="102,44 116,30 116,98 102,112" fill="#C9541A" stroke="#C9541A" stroke-width="8" stroke-linejoin="round"/>
-        <rect x="30" y="40" width="74" height="74" rx="12" fill="#F26A21"/>
-        <path d="M55 41v72M79 41v72M31 65h72M31 89h72" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
-        <g class="c-eyes">
-          <ellipse cx="54" cy="67" rx="9" ry="10.5" fill="#fff"/><ellipse cx="80" cy="67" rx="9" ry="10.5" fill="#fff"/>
-          <circle cx="56" cy="69" r="5" fill="${ink}"/><circle cx="82" cy="69" r="5" fill="${ink}"/>
-          <circle cx="58" cy="66.5" r="1.8" fill="#fff"/><circle cx="84" cy="66.5" r="1.8" fill="#fff"/>
+        <g class="c-tilt">
+          <line x1="72" y1="32" x2="72" y2="16" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
+          <circle class="c-bulb" cx="72" cy="13" r="6" fill="#FFD24D" stroke="${ink}" stroke-width="2.5"/>
+          <polygon points="34,44 48,30 116,30 102,44" fill="#FF8D52" stroke="#FF8D52" stroke-width="8" stroke-linejoin="round"/>
+          <polygon points="102,44 116,30 116,98 102,112" fill="#C9541A" stroke="#C9541A" stroke-width="8" stroke-linejoin="round"/>
+          <rect x="30" y="40" width="74" height="74" rx="12" fill="#F26A21"/>
+          <path d="M55 41v72M79 41v72M31 65h72M31 89h72" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
+          <path class="c-brow c-brow-l" d="M45 52 Q53 47 61 51" stroke="${ink}" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <path class="c-brow c-brow-r" d="M73 51 Q81 47 89 52" stroke="${ink}" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <g class="c-eyes">
+            <ellipse cx="54" cy="67" rx="9" ry="10.5" fill="#fff"/><ellipse cx="80" cy="67" rx="9" ry="10.5" fill="#fff"/>
+            <g class="c-pupils"><circle cx="54" cy="68" r="5" fill="${ink}"/><circle cx="80" cy="68" r="5" fill="${ink}"/>
+              <circle cx="56" cy="65.5" r="1.8" fill="#fff"/><circle cx="82" cy="65.5" r="1.8" fill="#fff"/></g>
+          </g>
+          <ellipse cx="43" cy="85" rx="6" ry="3.5" fill="#FFB892"/><ellipse cx="91" cy="85" rx="6" ry="3.5" fill="#FFB892"/>
+          <ellipse class="c-mouth m0" cx="67" cy="89" rx="4" ry="5" fill="${ink}"/>
+          <g class="c-mouth m1"><path d="M58 85 Q67 97 76 85 Z" fill="${ink}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/><path d="M63 90.5 Q67 93.5 71 90.5" stroke="#FF8D52" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+          <g class="c-mouth m2"><ellipse cx="67" cy="90" rx="7.5" ry="8.5" fill="${ink}"/><ellipse cx="67" cy="94" rx="4" ry="3" fill="#FF8D52"/></g>
+          <path class="c-mouth m3" d="M59 90 Q66 86 75 88" stroke="${ink}" stroke-width="3.2" stroke-linecap="round" fill="none"/>
         </g>
-        <ellipse cx="43" cy="85" rx="6" ry="3.5" fill="#FFB892"/><ellipse cx="91" cy="85" rx="6" ry="3.5" fill="#FFB892"/>
-        <path d="M58 85 Q67 97 76 85 Z" fill="${ink}" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>
-        <path d="M63 90.5 Q67 93.5 71 90.5" stroke="#FF8D52" stroke-width="3" stroke-linecap="round" fill="none"/>
-        <path d="M32 84 Q20 92 16 104" stroke="${ink}" stroke-width="6" stroke-linecap="round" fill="none"/>
-        <circle cx="15" cy="107" r="7" fill="#fff" stroke="${ink}" stroke-width="2.5"/>
+        <g class="c-mark k0"><text x="118" y="18" font-size="24" font-weight="900" font-family="Inter, Arial" fill="${ink}">?</text></g>
+        <g class="c-mark k2"><text x="120" y="18" font-size="24" font-weight="900" font-family="Inter, Arial" fill="${ink}">!</text></g>
+        <g class="c-mark k1"><path d="M124 6 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFD24D" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/></g>
+        <g class="c-mark k3"><text x="116" y="18" font-size="24" font-weight="900" font-family="Inter, Arial" fill="${ink}">?</text><text x="130" y="10" font-size="15" font-weight="900" font-family="Inter, Arial" fill="${ink}">?</text></g>
+        <g class="c-point">
+          <path d="M33 82 L4 82" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>
+          <g class="c-finger"><path d="M-1 80 L-12 80" stroke="${ink}" stroke-width="7.5" stroke-linecap="round"/>
+          <path d="M-1 80 L-12 80" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>
+          <circle cx="1" cy="83" r="7.5" fill="#fff" stroke="${ink}" stroke-width="2.5"/>
+        </g>
+        <g class="c-point-r">
+          <path d="M101 82 L130 82" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>
+          <path d="M135 80 L146 80" stroke="${ink}" stroke-width="7.5" stroke-linecap="round"/>
+          <path d="M135 80 L146 80" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="133" cy="83" r="7.5" fill="#fff" stroke="${ink}" stroke-width="2.5"/>
+        </g>
         <g class="c-wave">
           <path d="M102 76 Q120 66 126 46" stroke="${ink}" stroke-width="6" stroke-linecap="round" fill="none"/>
           <circle cx="127" cy="40" r="8" fill="#fff" stroke="${ink}" stroke-width="2.5"/>
-          <path d="M121 34 l-2 -4 M127 31 v-5 M133 34 l2 -4" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>
         </g>
       </g>
     </svg>`;
@@ -354,8 +374,8 @@ window.WFS = (function () {
         </div>
       </div>
       <div class="at-panel">
-        <div class="at-cubi" data-act="mascot" aria-hidden="true">
-          <div class="at-bubble"><b>${t.cubiHi}</b><span>${t.cubiTap}</span></div>
+        <div class="at-cubi" data-act="mascot" data-on="0" aria-hidden="true">
+          <div class="at-bubble"><b class="at-bubble-q">${nm(D[0]).split(" · ")[0]}?</b><span>${t.cubiTap}</span></div>
           ${cubiSVG()}
         </div>
         <div class="at-caption" aria-hidden="true"><span class="dot"></span><span class="at-cap-t">${nm(D[0])}</span></div>
@@ -364,7 +384,6 @@ window.WFS = (function () {
         <p class="at-sub">${t.atSub}</p>
         <div class="at-dests" data-on="0">
           ${D.map((d, i) => `<button class="at-dest ${i === 0 ? "on" : ""}" data-act="select" data-v="${d.id}" data-cap="${nm(d)}"><span class="ic">${icon[d.icon]}</span><span class="nm">${nm(d).split(" · ")[0]}</span></button>`).join("")}
-          <span class="at-hand" aria-hidden="true"><span class="ring"></span>${icon.hand}</span>
         </div>
         <button class="at-map" data-act="start">${t.seeMap}<span class="arr">${icon.arrowR}</span></button>
       </div>

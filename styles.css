@@ -1098,3 +1098,64 @@ html[lang="de"] .k-hero h1 { font-size: 27px; }
 .at-bubble { top: 18px; width: 170px; right: calc(100% - 14px); }
 .at-bubble b { font-size: 17px; }
 .at-bubble span { font-size: 14px; }
+
+/* ---------- Mascot points at the highlighted place, with a curious face for each ---------- */
+.at-cubi { width: 300px; height: 264px; right: 0; bottom: calc(100% - 14px); }
+.at-bubble { top: 34px; width: 150px; right: calc(100% - 22px); }
+.at-bubble b { font-size: 18px; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
+.at-bubble::after { top: 22px; }
+/* pointing arm swings to each place (0 top-left, 1 top-right, 2 bottom-left, 3 bottom-right) */
+.cubi .c-point { transform-origin: 33px 82px; transform: rotate(-64deg); transition: transform .7s cubic-bezier(.34,1.35,.5,1); }
+.at-cubi[data-on="1"] .c-point { transform: rotate(-112deg); }
+.at-cubi[data-on="2"] .c-point { transform: rotate(-78deg); }
+.at-cubi[data-on="3"] .c-point { transform: rotate(-99deg); }
+/* eyes follow the arm */
+.cubi .c-pupils { transition: transform .5s ease; transform: translate(-2.5px, 3px); }
+.at-cubi[data-on="1"] .c-pupils, .at-cubi[data-on="3"] .c-pupils { transform: translate(2.5px, 3px); }
+/* head tilts a little, curious */
+.cubi .c-tilt { transform-origin: 67px 112px; transition: transform .5s ease; transform: rotate(-4deg); }
+.at-cubi[data-on="1"] .c-tilt { transform: rotate(3deg); }
+.at-cubi[data-on="2"] .c-tilt { transform: none; }
+.at-cubi[data-on="3"] .c-tilt { transform: rotate(5deg); }
+/* brows */
+.cubi .c-brow { transform-box: fill-box; transform-origin: center; transition: transform .35s ease; }
+.at-cubi[data-on="0"] .c-brow-l { transform: translateY(-6px) rotate(-10deg); }
+.at-cubi[data-on="1"] .c-brow { transform: translateY(-5px); }
+.at-cubi[data-on="2"] .c-brow { transform: translateY(-8px); }
+.at-cubi[data-on="3"] .c-brow-r { transform: translateY(-6px) rotate(10deg); }
+.at-cubi[data-on="3"] .c-brow-l { transform: translateY(1px) rotate(6deg); }
+/* mouths and the little ? ! ✦ marks */
+.cubi .c-mouth, .cubi .c-mark { opacity: 0; transition: opacity .25s ease; }
+.at-cubi[data-on="0"] .m0, .at-cubi[data-on="1"] .m1, .at-cubi[data-on="2"] .m2, .at-cubi[data-on="3"] .m3 { opacity: 1; }
+.at-cubi[data-on="0"] .k0, .at-cubi[data-on="1"] .k1, .at-cubi[data-on="2"] .k2, .at-cubi[data-on="3"] .k3 { opacity: 1; }
+.cubi .c-mark { transform-box: fill-box; transform-origin: center; animation: c-mark 1.6s ease-in-out infinite; }
+@keyframes c-mark { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(8deg); } }
+/* the waving hand now waves now and then, so the pointing stands out */
+.cubi .c-wave { animation: c-wave2 3.6s ease-in-out infinite; }
+@keyframes c-wave2 { 0%, 40%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-22deg); } 20% { transform: rotate(12deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .cubi .c-point, .cubi .c-pupils, .cubi .c-tilt, .cubi .c-brow { transition: none; }
+  .cubi .c-mark, .cubi .c-wave { animation: none; }
+}
+/* Clearer left/right pointing: bigger swing, head and eyes lean the same way */
+.cubi .c-point { transform: rotate(-50deg); }
+.at-cubi[data-on="1"] .c-point { transform: rotate(-130deg); }
+.at-cubi[data-on="2"] .c-point { transform: rotate(-64deg); }
+.at-cubi[data-on="3"] .c-point { transform: rotate(-116deg); }
+.cubi .c-pupils { transform: translate(-3.5px, 3px); }
+.at-cubi[data-on="1"] .c-pupils, .at-cubi[data-on="3"] .c-pupils { transform: translate(3.5px, 3px); }
+.cubi .c-tilt { transform: rotate(-6deg); }
+.at-cubi[data-on="1"] .c-tilt { transform: rotate(5deg); }
+.at-cubi[data-on="2"] .c-tilt { transform: rotate(-4deg); }
+.at-cubi[data-on="3"] .c-tilt { transform: rotate(7deg); }
+/* Two pointing arms: left arm for the left-hand places, right arm for the right-hand ones */
+.cubi .c-point-r { transform-origin: 101px 82px; transform: rotate(60deg); opacity: 0; transition: transform .7s cubic-bezier(.34,1.35,.5,1), opacity .25s ease; }
+.cubi .c-wave { transition: opacity .25s ease; }
+.cubi .c-finger { transition: opacity .25s ease; }
+.at-cubi[data-on="1"] .c-point-r { opacity: 1; transform: rotate(56deg); }
+.at-cubi[data-on="3"] .c-point-r { opacity: 1; transform: rotate(74deg); }
+.at-cubi[data-on="1"] .c-wave, .at-cubi[data-on="3"] .c-wave { opacity: 0; }
+/* while the right arm points, the left one hangs relaxed */
+.at-cubi[data-on="1"] .c-point, .at-cubi[data-on="3"] .c-point { transform: rotate(-104deg); }
+.at-cubi[data-on="1"] .c-finger, .at-cubi[data-on="3"] .c-finger { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .cubi .c-point-r { transition: none; } }

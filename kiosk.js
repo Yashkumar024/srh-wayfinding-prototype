@@ -67,12 +67,16 @@
     if (!k || calm()) return;
     const slides = k.querySelectorAll('.at-slide'), dests = k.querySelectorAll('.at-dest');
     const grid = k.querySelector('.at-dests'), cap = k.querySelector('.at-caption'), capT = k.querySelector('.at-cap-t');
+    const mascot = k.querySelector('.at-cubi'), q = k.querySelector('.at-bubble-q');
     let i = 0;
     slideTimer = setInterval(() => {
       i = (i + 1) % slides.length;
       slides.forEach((el, n) => el.classList.toggle('on', n === i));
       dests.forEach((el, n) => el.classList.toggle('on', n === i));
       grid.dataset.on = String(i);
+      // The mascot points at the highlighted place, looks at it and asks about it
+      if (mascot) mascot.dataset.on = String(i);
+      if (q) q.textContent = dests[i].querySelector('.nm').textContent + '?';
       cap.classList.add('fade');
       setTimeout(() => { capT.textContent = dests[i].dataset.cap; cap.classList.remove('fade'); }, 350);
     }, 4000);

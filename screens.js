@@ -14,6 +14,7 @@ window.WFS = (function () {
       introSub: "Lost? No worries. Pick a place and I’ll show you the way.",
       introSteps: ["Choose a place", "Scan the QR code", "Follow your phone"],
       go: "Let’s go",
+      tapBldg: "Tap a building", showIn: "Show places in", inBldg: "In",
       where: "Where would you like to go?",
       help: "Need help?", reception: "Reception",
       routeTo: "Route to",
@@ -36,6 +37,7 @@ window.WFS = (function () {
       introSub: "Verlaufen? Kein Problem. Wählen Sie ein Ziel, ich zeige Ihnen den Weg.",
       introSteps: ["Ziel wählen", "QR-Code scannen", "Dem Handy folgen"],
       go: "Los geht’s",
+      tapBldg: "Gebäude antippen", showIn: "Orte zeigen in", inBldg: "In",
       where: "Wohin möchten Sie?",
       help: "Hilfe?", reception: "Empfang",
       routeTo: "Route zu",
@@ -58,6 +60,7 @@ window.WFS = (function () {
     room: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M5 21V3h11v18"/><path d="M16 5h3v16"/><circle cx="12.5" cy="12" r="1.2" fill="currentColor"/><path d="M3 21h18"/></svg>',
     book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 4h6a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h6z"/></svg>',
     event: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
+    hand: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 10.5V9a2 2 0 0 1 4 0v3"/><path d="M17 11a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-1.2a7 7 0 0 1-5.6-2.8L3.4 15.6a2 2 0 0 1 3-2.6L9 15"/></svg>',
     arrowR: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M4 12h15M13 5l7 7-7 7"/></svg>',
     arrowL: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>',
     phone: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg>',
@@ -87,7 +90,8 @@ window.WFS = (function () {
   }
 
   /* Schematic map — illustrative only */
-  function mapSVG(destId, { wf = false } = {}) {
+  function mapSVG(destId, { wf = false, lang = "en" } = {}) {
+    const de = lang === "de";
     const r = R[destId];
     // map.outside: the destination is a separate building, drawn as its own block to the right
     const out = !!r.map.outside;
@@ -100,7 +104,7 @@ window.WFS = (function () {
     const pts = r.map.path.map((p) => p.join(",")).join(" ");
     const end = r.map.path[r.map.path.length - 1];
     const d = byId(destId);
-    return `<svg viewBox="0 0 300 205" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of the route from the entrance">
+    return `<svg viewBox="0 0 300 205" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${de ? "Karte des Wegs vom Eingang" : "Map of the route from the entrance"}">
       <rect width="300" height="205" fill="${wf ? "#f3f3f3" : "#EFEBE5"}"/>
       ${blocks.map((b) => `<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="5" fill="${blockFill}" stroke="${blockStroke}" stroke-width="1.5"/>`).join("")}
       ${out ? `<rect x="7" y="5" width="186" height="176" rx="8" fill="${wf ? "#e9e9e9" : "#F7D9C4"}"/>
@@ -110,16 +114,16 @@ window.WFS = (function () {
       ${out ? `<rect x="222" y="36" width="66" height="66" rx="5" fill="${wf ? "#e6e6e6" : "#F26A21"}" stroke="${wf ? "#888" : "#C9541A"}" stroke-width="2.5"/>
         ${wf ? "" : `<path d="M244 37v64M266 37v64M223 58h64M223 80h64" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>`}
         <text x="255" y="122" text-anchor="middle" font-size="11" font-weight="800" font-family="Inter, Arial" fill="#1F1D1B">${r.map.label}</text>` : ""}
-      <polyline points="${pts}" fill="none" stroke="${route}" stroke-width="6" stroke-dasharray="${wf ? "6 5" : "0"}" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline class="m-route" pathLength="1" points="${pts}" fill="none" stroke="${route}" stroke-width="6" stroke-dasharray="${wf ? "6 5" : "0"}" stroke-linecap="round" stroke-linejoin="round"/>
       <circle cx="150" cy="192" r="8" fill="${wf ? "#fff" : "#1F1D1B"}" stroke="${wf ? "#222" : "#fff"}" stroke-width="3"/>
-      <text x="${out ? 136 : 164}" y="197" text-anchor="${out ? "end" : "start"}" font-size="11" font-weight="700" font-family="Inter, Arial" fill="#1F1D1B">Entrance</text>
-      <g transform="translate(${end[0] - 12},${end[1] - 30})">
+      <text x="${out ? 136 : 164}" y="197" text-anchor="${out ? "end" : "start"}" font-size="11" font-weight="700" font-family="Inter, Arial" fill="#1F1D1B">${de ? "Eingang" : "Entrance"}</text>
+      <g class="m-pin" transform="translate(${end[0] - 12},${end[1] - 30})">
         <path d="M12 30 S0 17 0 11 a12 12 0 0 1 24 0 c0 6-12 19-12 19z" fill="${wf ? "#444" : "#1F1D1B"}"/>
         <circle cx="12" cy="11" r="4.5" fill="${wf ? "#fff" : "#F26A21"}"/>
       </g>
       <g transform="translate(232,176)">
         <rect width="58" height="22" rx="6" fill="${wf ? "#444" : "#1F1D1B"}"/>
-        <text x="29" y="15" text-anchor="middle" font-size="11" font-weight="800" font-family="Inter, Arial" fill="#fff">${out ? "Outside" : r.map.label || "Floor " + r.map.floor}</text>
+        <text x="29" y="15" text-anchor="middle" font-size="11" font-weight="800" font-family="Inter, Arial" fill="#fff">${out ? (de ? "Draußen" : "Outside") : r.map.label || (de ? r.map.floor + ". OG" : "Floor " + r.map.floor)}</text>
       </g>
     </svg>`;
   }
@@ -248,7 +252,7 @@ window.WFS = (function () {
   }
   function helpSheet(lang) {
     const t = T[lang];
-    return `<div class="help-sheet"><h2>${t.helpTitle}</h2><p>${t.helpBody}</p><p style="font-size:14px;color:#a9a39c">${t.helpNote}</p>
+    return `<div class="help-sheet" role="dialog" aria-modal="true" aria-labelledby="help-title"><h2 id="help-title" tabindex="-1">${t.helpTitle}</h2><p>${t.helpBody}</p><p style="font-size:14px;color:#a9a39c">${t.helpNote}</p>
       <button class="back-btn" data-act="closehelp">${t.close}</button></div>`;
   }
 
@@ -320,20 +324,27 @@ window.WFS = (function () {
     </div>`;
   }
 
-  function kioskWelcome({ lang = "en", pressed = null, help = false } = {}) {
+  // Which building a destination is in, from the route data (map.outside = The Cube, else the main building)
+  const bldgOf = (id) => (R[id] && R[id].map && R[id].map.outside ? "cube" : "shed");
+  const BLDG = { shed: "The Shed", cube: "The Cube" };
+
+  function kioskWelcome({ lang = "en", pressed = null, help = false, bldg = null, enter = false } = {}) {
     const t = T[lang];
-    return `<div class="kiosk">
+    const bBtn = (k) => `<button class="bh bh-${k} ${bldg === k ? "on" : ""}" data-act="bldg" data-v="${k}" aria-pressed="${bldg === k}" aria-label="${t.showIn} ${BLDG[k]}"><span class="tap-ring" aria-hidden="true"></span></button>`;
+    return `<div class="kiosk ${enter ? "enter" : ""} ${bldg ? "has-bldg" : ""}">
       <div class="k-top k-hero">
         <div class="k-bar">${wordmark}</div>
         <h1>${t.welcome}</h1>
-        ${campusSVG(lang)}
+        <div class="campus-wrap">${campusSVG(lang)}${bBtn("shed")}${bBtn("cube")}
+          <span class="bldg-hint" aria-hidden="true">${icon.hand || ""}${t.tapBldg}</span></div>
         <div class="here"><span class="dot"></span>${t.here}</div>
       </div>
       <div class="k-reach">
-        <p class="k-prompt">${t.where}</p>
+        <p class="k-prompt">${bldg ? `${t.inBldg} <span class="accent">${BLDG[bldg]}</span>` : t.where}</p>
         <div class="dest-list">
-          ${D.map((d) => `<button class="dest-btn ${pressed === d.id ? "pressed" : ""}" data-act="select" data-v="${d.id}">
-            <span class="ic">${icon[d.icon]}</span><span class="lbl">${(() => { const [n, ...r] = (lang === "de" ? d.de : d.name).split(" · "); return n + (r.length ? `<small>${r.join(" · ")}</small>` : ""); })()}</span><span class="go">${icon.arrowR}</span></button>`).join("")}
+          ${D.map((d, i) => { const b = bldgOf(d.id); const cls = bldg ? (b === bldg ? "hl" : "dim") : "";
+            return `<button class="dest-btn ${cls} ${pressed === d.id ? "pressed" : ""}" style="--i:${i}" data-act="select" data-v="${d.id}" data-b="${b}">
+            <span class="ic">${icon[d.icon]}</span><span class="lbl">${(() => { const [n, ...r] = (lang === "de" ? d.de : d.name).split(" · "); return n + (r.length ? `<small>${r.join(" · ")}</small>` : ""); })()}</span><span class="go">${icon.arrowR}</span></button>`; }).join("")}
         </div>
         ${kioskBottom(lang)}
         ${help ? helpSheet(lang) : ""}
@@ -342,20 +353,20 @@ window.WFS = (function () {
     </div>`;
   }
 
-  function kioskQR(destId, { lang = "en", help = false } = {}) {
+  function kioskQR(destId, { lang = "en", help = false, enter = false } = {}) {
     const t = T[lang];
     const d = byId(destId);
     const name = lang === "de" ? d.de : d.name;
-    return `<div class="kiosk">
+    return `<div class="kiosk k-qr ${enter ? "enter" : ""}">
       <div class="k-top k-route">
         <div class="k-bar" style="margin-top:-16px">${wordmark}</div>
         <div style="margin-top:14px" class="eyebrow">${t.routeTo}</div>
         <h1 class="${name.split(" · ")[0].length > 16 ? "long" : ""}"><span class="accent">${name.split(" · ")[0]}</span>${name.includes(" · ") ? `<small class="h-sub">${name.split(" · ").slice(1).join(" · ")}</small>` : ""}</h1>
-        <div class="map-wrap">${mapSVG(destId)}</div>
+        <div class="map-wrap">${mapSVG(destId, { lang })}</div>
       </div>
       <div class="k-reach">
         <div class="qr-card">
-          <div class="qr-box">${qrSVG(destId)}</div>
+          <div class="qr-box">${qrSVG(destId)}<span class="qr-corners" aria-hidden="true"></span></div>
           <div class="qr-text"><div class="scan-ic">${icon.phone}</div><b>${t.scan}</b><p>${t.noApp}</p></div>
         </div>
         <p class="phone-note">${needsChoice(destId) ? `<span class="sf-note">${icon.lift}${t.stepFree}</span>` : ""}</p>
@@ -368,6 +379,45 @@ window.WFS = (function () {
   }
 
   /* ---------- Phone: hi-fi ---------- */
+  // Phone language (EN/DE). German route text comes from routes-de.js, looked up by the English text.
+  let plang = "en";
+  const setPhoneLang = (l) => { plang = l === "de" ? "de" : "en"; };
+  const P = {
+    en: { routeTo: "Route to", here: "You are at the university entrance", walk: "walk", route: "route", steps: "steps",
+      start: "Start directions", allSteps: "All steps", step: "Step", of: "of", photos: "Photos", text: "Text", view: "Step view",
+      next: "Next:", last: "This is the last step.", nextStep: "Next step", arrivedBtn: "I’ve arrived", prev: "Previous step",
+      complete: "complete", arrived: "You’ve arrived", allDest: "All destinations", done: "Done",
+      choiceTitle: 'Do you need a <span class="accent">step-free route?</span>',
+      choiceLede: (n) => `One way to ${n} uses stairs. Choose how you would like to go.`,
+      yesSF: "Yes, step-free", usesLift: "Uses the lift, no stairs", noStairs: "No, stairs are fine", withStairs: "Route with stairs",
+      sfNote: "Step-free is best for wheelchairs, prams, heavy luggage, or if you prefer not to climb stairs.",
+      badgeLift: "<b>Step-free route</b> · uses the lift", badgeStairs: "<b>Route with stairs</b>", change: "Change",
+      scanTitle: "Scan the kiosk QR code", scanBody: "Open your phone camera and point it at the QR code on the kiosk screen.",
+      language: "Language" },
+    de: { routeTo: "Route zu", here: "Sie sind am Eingang der Hochschule", walk: "zu Fuß", route: "Weg", steps: "Schritte",
+      start: "Wegbeschreibung starten", allSteps: "Alle Schritte", step: "Schritt", of: "von", photos: "Fotos", text: "Text", view: "Ansicht",
+      next: "Als Nächstes:", last: "Das ist der letzte Schritt.", nextStep: "Nächster Schritt", arrivedBtn: "Ich bin da", prev: "Vorheriger Schritt",
+      complete: "geschafft", arrived: "Sie sind angekommen", allDest: "Alle Ziele", done: "Fertig",
+      choiceTitle: 'Brauchen Sie einen <span class="accent">stufenlosen Weg?</span>',
+      choiceLede: (n) => `Ein Weg zu ${n} führt über Treppen. Wählen Sie, wie Sie gehen möchten.`,
+      yesSF: "Ja, stufenlos", usesLift: "Mit Aufzug, ohne Treppen", noStairs: "Nein, Treppen sind okay", withStairs: "Weg mit Treppen",
+      sfNote: "Stufenlos ist ideal mit Rollstuhl, Kinderwagen, schwerem Gepäck oder wenn Sie keine Treppen steigen möchten.",
+      badgeLift: "<b>Stufenloser Weg</b> · mit Aufzug", badgeStairs: "<b>Weg mit Treppen</b>", change: "Ändern",
+      scanTitle: "QR-Code am Kiosk scannen", scanBody: "Öffnen Sie die Kamera Ihres Handys und richten Sie sie auf den QR-Code am Kiosk.",
+      language: "Sprache" },
+  };
+  const pt = () => P[plang];
+  const DE = () => window.ROUTES_DE || {};
+  const tr = (en) => (plang === "de" && en && typeof DE()[en] === "string" ? DE()[en] : en);
+  const stext = (st) => (plang === "de" && Array.isArray(DE()[st.text]) ? DE()[st.text][0] : st.text);
+  const salt = (st) => {
+    if (plang !== "de") return st.photoAlt || "";
+    const byAlt = DE()["@" + st.photoAlt];
+    const e = DE()[st.text];
+    return byAlt || (Array.isArray(e) && e[1]) || st.photoAlt || "";
+  };
+  const dname = (d) => (plang === "de" ? d.de : d.name);
+  const nameParts = (d) => { const [n, ...r] = dname(d).split(" · "); return { n, sub: r.join(" · ") }; };
   // real = true renders for an actual phone browser (no mock status bar or address bar)
   let real = false;
   const setReal = (v) => { real = !!v; };
@@ -376,8 +426,12 @@ window.WFS = (function () {
     return `<div class="phone${real ? " real" : ""}">
       ${real ? "" : `<div class="p-status"><span>9:41</span><span class="icons"><i style="width:17px;height:10px"></i><i style="width:15px;height:10px;border-radius:50%"></i><i style="width:24px;height:11px;border-radius:3px"></i></span></div>
       <div class="p-url">${icon.lock} campus-route.example${d ? "/" + d.id : ""}</div>`}
-      <div class="p-head"><div class="wordmark"><span class="mark">SRH</span>Wayfinding</div>
-        ${d ? `<span class="dest-pill" title="${d.name}">${icon.pin}<span class="pill-txt">${d.name}</span></span>` : ""}</div>
+      <div class="p-head"><div class="wordmark"><span class="mark">SRH</span>${real ? "" : "Wayfinding"}</div>
+        <div class="p-head-r">${d ? `<span class="dest-pill" title="${dname(d)}">${icon.pin}<span class="pill-txt">${nameParts(d).n}</span></span>` : ""}
+        <div class="lang p-lang" role="group" aria-label="${pt().language}">
+          <button data-act="lang" data-v="en" lang="en" aria-pressed="${plang === "en"}">EN</button>
+          <button data-act="lang" data-v="de" lang="de" aria-pressed="${plang === "de"}">DE</button>
+        </div></div></div>
       <div class="p-body">${body}</div>
       ${foot ? `<div class="p-foot">${foot}</div>` : ""}
     </div>`;
@@ -385,7 +439,7 @@ window.WFS = (function () {
 
   function phoneWaiting() {
     return phoneChrome(null, `<div class="waiting"><div class="cam">${icon.camera}</div>
-      <b>Scan the kiosk QR code</b><span>Open your phone camera and point it at the QR code on the kiosk screen.</span></div>`);
+      <b>${pt().scanTitle}</b><span>${pt().scanBody}</span></div>`);
   }
 
   /* Routes with stairs have a step-free (lift) version; the phone asks which one first. */
@@ -398,48 +452,48 @@ window.WFS = (function () {
     if (!needsChoice(destId)) return "";
     const lift = mode === "lift";
     return `<div class="mode-badge ${lift ? "lift" : "stairs"}"><span class="ic">${lift ? icon.lift : icon.stairs}</span>
-      <span>${lift ? "<b>Step-free route</b> · uses the lift" : "<b>Route with stairs</b>"}</span>
-      <button class="mode-change" data-act="choose">Change</button></div>`;
+      <span>${lift ? pt().badgeLift : pt().badgeStairs}</span>
+      <button class="mode-change" data-act="choose">${pt().change}</button></div>`;
   }
 
   function phoneAccessChoice(destId) {
     const d = byId(destId), r = R[destId], sf = r.stepFree;
     return phoneChrome(destId, `
-      <h1>Do you need a <span class="accent">step-free route?</span></h1>
-      <p class="choice-lede">One way to ${d.name} uses stairs. Choose how you would like to go.</p>
+      <h1>${pt().choiceTitle}</h1>
+      <p class="choice-lede">${pt().choiceLede(nameParts(d).n)}</p>
       <div class="choice-list">
         <button class="choice-btn" data-act="mode" data-v="lift">
           <span class="ic">${icon.lift}</span>
-          <span class="lbl"><b>Yes, step-free</b><small>Uses the lift, no stairs · ${sf.time}</small></span>
+          <span class="lbl"><b>${pt().yesSF}</b><small>${pt().usesLift} · ${sf.time}</small></span>
           <span class="go">${icon.arrowR}</span></button>
         <button class="choice-btn" data-act="mode" data-v="stairs">
           <span class="ic">${icon.stairs}</span>
-          <span class="lbl"><b>No, stairs are fine</b><small>Route with stairs · ${r.time}</small></span>
+          <span class="lbl"><b>${pt().noStairs}</b><small>${pt().withStairs} · ${r.time}</small></span>
           <span class="go">${icon.arrowR}</span></button>
       </div>
-      <p class="placeholder-note">Step-free is best for wheelchairs, prams, heavy luggage, or if you prefer not to climb stairs.${r.real ? "" : " Times are placeholder estimates."}</p>`);
+      <p class="placeholder-note">${pt().sfNote}${r.real ? "" : " Times are placeholder estimates."}</p>`);
   }
 
   function phoneOverview(destId, mode) {
     const d = byId(destId), r = routeOf(destId, mode);
     return phoneChrome(destId, `
-      <p class="eyebrow p-eyebrow">Route to</p><h1 class="p-title"><span class="accent">${d.name.split(" · ")[0]}</span>${d.name.includes(" · ") ? `<small class="h-sub">${d.name.split(" · ").slice(1).join(" · ")}</small>` : ""}</h1>
-      <div class="start-row"><span class="dot"></span>You are at the university entrance</div>
+      <p class="eyebrow p-eyebrow">${pt().routeTo}</p><h1 class="p-title"><span class="accent">${nameParts(d).n}</span>${nameParts(d).sub ? `<small class="h-sub">${nameParts(d).sub}</small>` : ""}</h1>
+      <div class="start-row"><span class="dot"></span>${pt().here}</div>
       ${modeBadge(destId, mode)}
-      <div class="map-wrap">${mapSVG(destId)}</div>
+      <div class="map-wrap">${mapSVG(destId, { lang: plang })}</div>
       <div class="stats">
-        <div class="stat"><b>${r.time}</b><span>walk</span></div>
-        <div class="stat wide"><b>${r.dist}</b><span>route</span></div>
-        <div class="stat"><b>${r.steps.length}</b><span>steps</span></div>
+        <div class="stat"><b>${r.time}</b><span>${pt().walk}</span></div>
+        <div class="stat wide"><b>${tr(r.dist)}</b><span>${pt().route}</span></div>
+        <div class="stat"><b>${r.steps.length}</b><span>${pt().steps}</span></div>
       </div>
-      ${real ? `<ol class="step-preview" aria-label="All steps">${r.steps.map((st) => `<li>${st.text}</li>`).join("")}</ol>` : ""}
-      <div class="placeholder-note">${r.real ? r.credit : "Time and distance are placeholder estimates."}</div>`,
-      `<button class="p-btn primary" data-act="start">Start directions ${icon.arrowR}</button>`);
+      ${real ? `<ol class="step-preview" aria-label="${pt().allSteps}">${r.steps.map((st) => `<li>${stext(st)}</li>`).join("")}</ol>` : ""}
+      <div class="placeholder-note">${r.real ? tr(r.credit) : "Time and distance are placeholder estimates."}</div>`,
+      `<button class="p-btn primary" data-act="start">${pt().start} ${icon.arrowR}</button>`);
   }
 
   function progressHTML(i, n, realRoute = false) {
-    return `<div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${i + 1}">
-      <div class="top"><span class="count">Step ${i + 1} <small>of ${n}</small></span>${realRoute ? '' : '<span class="illus-tag">Placeholder route</span>'}</div>
+    return `<div class="progress" role="progressbar" aria-label="${pt().step} ${i + 1} ${pt().of} ${n}" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${i + 1}">
+      <div class="top"><span class="count">${pt().step} ${i + 1} <small>${pt().of} ${n}</small></span>${realRoute ? '' : '<span class="illus-tag">Placeholder route</span>'}</div>
       <div class="bar">${Array.from({ length: n }, (_, k) => `<i class="${k < i ? "done" : k === i ? "now" : ""}"></i>`).join("")}</div>
     </div>`;
   }
@@ -457,14 +511,14 @@ window.WFS = (function () {
   function viewSwitch(r) {
     if (!hasPhotos(r)) return "";
     const b = (v, label) => `<button data-act="view" data-v="${v}" aria-pressed="${stepView === v}">${label}</button>`;
-    return `<div class="view-switch" role="group" aria-label="Step view">${b("photos", "Photos")}${b("text", "Text")}</div>`;
+    return `<div class="view-switch" role="group" aria-label="${pt().view}">${b("photos", pt().photos)}${b("text", pt().text)}</div>`;
   }
   function stepVisual(s, i) {
     const arrow = `<div class="arrow-card"><span class="stepno">${String(i + 1).padStart(2, "0")}</span>${dirSVG(s.dir)}</div>`;
     if (!s.photo || stepView !== "photos") return arrow;
     // If the photo file is missing, fall back to the arrow card.
     return `<figure class="photo-card" data-fallback="${esc(arrow)}">
-      <img src="${esc(s.photo)}" alt="${esc(s.photoAlt || "")}" onerror="const f=this.parentNode;f.outerHTML=f.dataset.fallback">
+      <img src="${esc(s.photo)}" alt="${esc(salt(s))}" onerror="const f=this.parentNode;f.outerHTML=f.dataset.fallback">
       <span class="photo-dir" aria-hidden="true">${dirSVG(s.dir, "small")}</span><span class="stepno">${String(i + 1).padStart(2, "0")}</span></figure>`;
   }
 
@@ -475,24 +529,24 @@ window.WFS = (function () {
       ${progressHTML(i, n, r.real)}
       ${viewSwitch(r)}
       ${stepVisual(s, i)}
-      <p class="instruction">${s.text}</p>
-      <div class="next-hint">${next ? `Next: <b>${next.text}</b>` : "This is the last step."}</div>`,
-      `<button class="p-btn ghost" data-act="prev" aria-label="Previous step">${icon.arrowL}</button>
-       <button class="p-btn primary" data-act="next">${i === n - 1 ? "I’ve arrived" : "Next step"} ${icon.arrowR}</button>`);
+      <p class="instruction">${stext(s)}</p>
+      <div class="next-hint">${next ? `${pt().next} <b>${stext(next)}</b>` : pt().last}</div>`,
+      `<button class="p-btn ghost" data-act="prev" aria-label="${pt().prev}">${icon.arrowL}</button>
+       <button class="p-btn primary" data-act="next">${i === n - 1 ? pt().arrivedBtn : pt().nextStep} ${icon.arrowR}</button>`);
   }
 
   function phoneArrival(destId, mode) {
     const d = byId(destId), n = routeOf(destId, mode).steps.length;
     return phoneChrome(destId, `
-      <div class="progress"><div class="top"><span class="count">Step ${n} <small>of ${n} · complete</small></span></div>
+      <div class="progress"><div class="top"><span class="count">${pt().step} ${n} <small>${pt().of} ${n} · ${pt().complete}</small></span></div>
         <div class="bar">${Array.from({ length: n }, () => '<i class="done"></i>').join("")}</div></div>
       <div class="arrive-hero"><div class="check">${icon.check}</div>
-        <h1>You’ve arrived</h1><div class="dname">${d.name}</div>
-        <p>${R[destId].real ? R[destId].credit : "This route is an illustrative placeholder. Final wording will use verified campus directions."}</p></div>`,
-      `<button class="p-btn ghost wide" data-act="done">All destinations</button>
-       <button class="p-btn primary" data-act="done">Done</button>`);
+        <h1>${pt().arrived}</h1><div class="dname">${dname(d)}</div>
+        <p>${R[destId].real ? tr(R[destId].credit) : "This route is an illustrative placeholder. Final wording will use verified campus directions."}</p></div>`,
+      `<button class="p-btn ghost wide" data-act="done">${pt().allDest}</button>
+       <button class="p-btn primary" data-act="done">${pt().done}</button>`);
   }
 
-  return { setReal, routeUrl, D, R, T, byId, icon, dirSVG, mapSVG, floorsSVG, shedSVG, cubeSVG, qrSVG, setStepView, needsChoice, routeOf, phoneAccessChoice, wordmark, reachOverlay,
+  return { setReal, setPhoneLang, get phoneLang() { return plang; }, nameParts, routeUrl, D, R, T, byId, icon, dirSVG, mapSVG, floorsSVG, shedSVG, cubeSVG, qrSVG, setStepView, needsChoice, routeOf, phoneAccessChoice, wordmark, reachOverlay,
     kioskWelcome, kioskIntro, greeterSVG, kioskQR, phoneChrome, phoneWaiting, phoneOverview, phoneStep, phoneArrival, progressHTML };
 })();

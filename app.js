@@ -256,7 +256,7 @@
     const a = b.dataset.act, v = b.dataset.v;
     if (a === "select") { st.k = "qr"; st.dest = v; st.p = "waiting"; }
     else if (a === "back") { st.k = "welcome"; }
-    else if (a === "lang") { st.lang = v; }
+    else if (a === "lang") { st.lang = v; window.WFS.setPhoneLang(v); }
     else if (a === "help") { st.help = true; }
     else if (a === "closehelp") { st.help = false; }
     else if (a === "view") { window.WFS.setStepView(v); }

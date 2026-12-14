@@ -13,6 +13,32 @@
   W.setReal(true);
   const app = document.getElementById('app');
 
+  // Language: from the kiosk (?lang=de, kept for this visit) or the EN/DE switch in the header
+  const ss = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+               set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+  let lang = (window.WFA && window.WFA.lang) || ss.get('wf-lang') || 'en';
+  function setLang(l) {
+    lang = l === 'de' ? 'de' : 'en';
+    W.setPhoneLang(lang);
+    document.documentElement.lang = lang;
+    ss.set('wf-lang', lang);
+  }
+  setLang(lang);
+  const L = {
+    en: { where: 'Where would you like to go?', here: 'You are at the university entrance', two: 'Two buildings',
+      shed: 'Main building. Service Hub (1st floor) and Event Space (5th floor).', notSrh: 'Floors 2–3: not SRH',
+      cube: 'Separate building, a short walk outside. Library on the 2nd floor.',
+      note: 'Student design prototype. Routes were walked and photographed on site, but are not official SRH directions. Anonymous taps and screens are recorded for a student study; no personal data.',
+      sub: { cube: 'Separate building', lib: 'The Cube · 2nd floor', event: 'The Shed · 5th floor', service: 'The Shed · 1st floor' },
+      tChoose: 'Choose a destination', tChoice: 'Step-free or stairs?', tRoute: 'Route to', tStep: 'Step', tArrived: 'Arrived' },
+    de: { where: 'Wohin möchten Sie?', here: 'Sie sind am Eingang der Hochschule', two: 'Zwei Gebäude',
+      shed: 'Hauptgebäude. Service Hub (1. OG) und Veranstaltungsraum (5. OG).', notSrh: '2.–3. OG: nicht SRH',
+      cube: 'Eigenes Gebäude, ein kurzer Weg draußen. Bibliothek im 2. OG.',
+      note: 'Studentischer Design-Prototyp. Die Wege wurden vor Ort abgegangen und fotografiert, sind aber keine offizielle Wegbeschreibung der SRH. Anonyme Klicks und Ansichten werden für eine Studie erfasst; keine personenbezogenen Daten.',
+      sub: { cube: 'Eigenes Gebäude', lib: 'The Cube · 2. OG', event: 'The Shed · 5. OG', service: 'The Shed · 1. OG' },
+      tChoose: 'Ziel wählen', tChoice: 'Stufenlos oder Treppe?', tRoute: 'Route zu', tStep: 'Schritt', tArrived: 'Angekommen' },
+  };
+
   function parse() {
     const parts = decodeURIComponent(location.hash.replace(/^#/, '')).split('/');
     const id = parts[0];
@@ -30,30 +56,29 @@
     return { view: 'overview', id, mode, base };
   }
 
-  // Second line under each destination name: which building, which floor
-  const SUB = { cube: 'Separate building', lib: 'The Cube · 2nd floor', event: 'The Shed · 5th floor', service: 'The Shed · 1st floor' };
   function listScreen() {
+    const t = L[lang];
     const body = `
-      <h1>Where would you like to go?</h1>
-      <p class="start-row"><span class="dot"></span>You are at the university entrance</p>
+      <h1>${t.where}</h1>
+      <p class="start-row"><span class="dot"></span>${t.here}</p>
       <div class="phone-dest-list">
-        ${W.D.map((d) => `<a class="dest-btn" href="#${d.id}"><span class="ic">${W.icon[d.icon]}</span><span class="lbl">${d.name.split(' · ')[0]}${SUB[d.id] ? `<small>${SUB[d.id]}</small>` : ''}</span><span class="go">${W.icon.arrowR}</span></a>`).join('')}
+        ${W.D.map((d) => `<a class="dest-btn" href="#${d.id}"><span class="ic">${W.icon[d.icon]}</span><span class="lbl">${W.nameParts(d).n}${t.sub[d.id] ? `<small>${t.sub[d.id]}</small>` : ''}</span><span class="go">${W.icon.arrowR}</span></a>`).join('')}
       </div>
-      <h2 class="bldg-title">Two buildings</h2>
+      <h2 class="bldg-title">${t.two}</h2>
       <div class="bldg-cards">
         <div class="bldg-card">
           ${W.shedSVG()}
           <b>The Shed</b>
-          <p>Main building. Service Hub (1st floor) and Event Space (5th floor).</p>
-          <p class="bldg-key"><i></i>Floors 2–3: not SRH</p>
+          <p>${t.shed}</p>
+          <p class="bldg-key"><i></i>${t.notSrh}</p>
         </div>
         <div class="bldg-card">
           ${W.cubeSVG()}
           <b>The Cube</b>
-          <p>Separate building, a short walk outside. Library on the 2nd floor.</p>
+          <p>${t.cube}</p>
         </div>
       </div>
-      <p class="placeholder-note real-note">Student design prototype. Routes were walked and photographed on site, but are not official SRH directions. Anonymous taps and screens are recorded for a student study; no personal data.</p>`;
+      <p class="placeholder-note real-note">${t.note}</p>`;
     return W.phoneChrome(null, body);
   }
 
@@ -62,11 +87,12 @@
     lastHash = location.hash;
     const s = parse();
     let html, title;
-    if (s.view === 'list') { html = listScreen(); title = 'Choose a destination'; }
-    else if (s.view === 'choice') { html = W.phoneAccessChoice(s.id); title = `Step-free or stairs? · ${W.byId(s.id).name}`; }
-    else if (s.view === 'overview') { html = W.phoneOverview(s.id, s.mode); title = `Route to ${W.byId(s.id).name}`; }
-    else if (s.view === 'step') { html = W.phoneStep(s.id, s.i, s.mode); title = `Step ${s.i + 1} · ${W.byId(s.id).name}`; }
-    else { html = W.phoneArrival(s.id, s.mode); title = `Arrived · ${W.byId(s.id).name}`; }
+    const t = L[lang], nm = s.id ? W.nameParts(W.byId(s.id)).n : '';
+    if (s.view === 'list') { html = listScreen(); title = t.tChoose; }
+    else if (s.view === 'choice') { html = W.phoneAccessChoice(s.id); title = `${t.tChoice} · ${nm}`; }
+    else if (s.view === 'overview') { html = W.phoneOverview(s.id, s.mode); title = `${t.tRoute} ${nm}`; }
+    else if (s.view === 'step') { html = W.phoneStep(s.id, s.i, s.mode); title = `${t.tStep} ${s.i + 1} · ${nm}`; }
+    else { html = W.phoneArrival(s.id, s.mode); title = `${t.tArrived} · ${nm}`; }
     app.innerHTML = html;
     if (window.WFA) {
       const n = s.id && s.view !== 'choice' ? W.routeOf(s.id, s.mode).steps.length : undefined;
@@ -89,6 +115,14 @@
     const n = s.base ? W.routeOf(s.id, s.mode).steps.length : 0;
     const a = b.dataset.act;
     if (a === 'view') { W.setStepView(b.dataset.v); render(); return; }
+    if (a === 'lang') {
+      setLang(b.dataset.v);
+      if (window.WFA) window.WFA.setLang(lang);
+      render();
+      const again = app.querySelector(`[data-act=lang][data-v=${lang}]`);
+      if (again) again.focus({ preventScroll: true });
+      return;
+    }
     else if (a === 'mode') location.hash = `#${s.id}/${b.dataset.v}`;
     else if (a === 'choose') location.hash = `#${s.id}`;
     else if (a === 'start') location.hash = `${s.base}/1`;

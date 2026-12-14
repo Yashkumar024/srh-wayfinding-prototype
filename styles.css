@@ -991,3 +991,6 @@ html[lang="de"] .k-hero h1 { font-size: 27px; }
 @media (prefers-reduced-motion: reduce) {
   .kiosk.enter .kcard, .kcard .kc-go svg, .kcard img { animation: none; }
 }
+/* Keep each card's layers inside the card, so the help sheet and idle warning always cover them */
+.kcard { isolation: isolate; }
+.k-reach .help-sheet { z-index: 5; }

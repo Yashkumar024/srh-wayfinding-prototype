@@ -341,10 +341,12 @@ window.WFS = (function () {
       </div>
       <div class="k-reach">
         <p class="k-prompt">${bldg ? `${t.inBldg} <span class="accent">${BLDG[bldg]}</span>` : t.where}</p>
-        <div class="dest-list">
+        <div class="dest-grid">
           ${D.map((d, i) => { const b = bldgOf(d.id); const cls = bldg ? (b === bldg ? "hl" : "dim") : "";
-            return `<button class="dest-btn ${cls} ${pressed === d.id ? "pressed" : ""}" style="--i:${i}" data-act="select" data-v="${d.id}" data-b="${b}">
-            <span class="ic">${icon[d.icon]}</span><span class="lbl">${(() => { const [n, ...r] = (lang === "de" ? d.de : d.name).split(" · "); return n + (r.length ? `<small>${r.join(" · ")}</small>` : ""); })()}</span><span class="go">${icon.arrowR}</span></button>`; }).join("")}
+            const [n, ...r] = (lang === "de" ? d.de : d.name).split(" · ");
+            return `<button class="kcard ${cls} ${pressed === d.id ? "pressed" : ""}" style="--i:${i}" data-act="select" data-v="${d.id}" data-b="${b}">
+            ${d.card ? `<img src="${d.card}" alt="" draggable="false">` : ""}<span class="kc-ic" aria-hidden="true">${icon[d.icon]}</span><span class="kc-go" aria-hidden="true">${icon.arrowR}</span>
+            <span class="kc-txt"><b>${n}</b>${r.length ? `<small>${r.join(" · ")}</small>` : ""}</span></button>`; }).join("")}
         </div>
         ${kioskBottom(lang)}
         ${help ? helpSheet(lang) : ""}

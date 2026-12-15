@@ -52,7 +52,7 @@
   }
 
   // ---- sending ----
-  let queue = [], timer = null, apiDead = false, sending = false;
+  let queue = [], timer = null, apiDead = location.protocol === "file:", sending = false; // opened from a folder: keep data local
   function flush(useBeacon) {
     let box = load(OUTBOX_KEY).concat(queue);
     queue = [];

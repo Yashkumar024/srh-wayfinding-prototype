@@ -8,6 +8,8 @@
   if (window.WFA) window.WF_QR_URL = (id) => window.WFA.handoffUrl(id);
   const stage = document.getElementById('stage');
   const IDLE_MS = 60000;
+  // Presenter mode: kiosk.html?demo never resets to the start screen while you talk
+  const DEMO = /[?&]demo\b/.test(location.search);
   const st = { screen: 'intro', dest: null, lang: 'en', help: false, bldg: null };
   let lastScreen = null, busy = false, slideTimer = null;
   const calm = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -94,6 +96,7 @@
 
   function resetIdle() {
     clearTimeout(idle); clearTimeout(warnTimer); hideWarn();
+    if (DEMO) return;
     warnTimer = setTimeout(showWarn, IDLE_MS - WARN_MS);
     idle = setTimeout(() => { hideWarn(); focusOnRender = false; A.reset('idle'); Object.assign(st, { screen: 'intro', dest: null, lang: 'en', help: false, bldg: null }); setHash(null); render(); }, IDLE_MS);
   }

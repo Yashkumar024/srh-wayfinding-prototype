@@ -343,7 +343,7 @@
     if (view === "list") return "Phone · Destination list";
     const [r, a, b] = (path || "").split("/");
     if (view === "step") return `Phone · ${destName(r)} · step ${b || a}${b ? ` (${a})` : ""}`;
-    return `Phone · ${destName(r)} · ${view === "overview" ? "overview" : view === "choice" ? "lift or stairs" : view}`;
+    return `Phone · ${destName(r)} · ${view === "overview" ? "overview" : view === "choice" ? "lift or stairs" : view}${a && view !== "choice" ? ` (${a})` : ""}`;
   }
   function screenUrl(s) {
     const [dev, view, path] = s.split(":");
@@ -354,12 +354,31 @@
   }
   const seg = (id) => document.querySelector(`#${id} [aria-pressed="true"]`).dataset.v;
   const SIZES = { kiosk: { w: 450, h: 828 }, phone: { w: 390, h: 844 } };
+  function allScreens(dev) {
+    if (dev === "kiosk") return ["kiosk:intro", "kiosk:welcome", ...DEST.map((d) => "kiosk:qr:" + d.id)];
+    const out = ["phone:list"];
+    DEST.forEach((d) => {
+      const r = ROUTES[d.id]; if (!r) return;
+      const modes = r.stepFree ? ["lift", "stairs"] : [null];
+      if (r.stepFree) out.push("phone:choice:" + d.id);
+      modes.forEach((m) => {
+        const base = m ? d.id + "/" + m : d.id;
+        const n = (m === "lift" && r.stepFree.steps ? r.stepFree.steps : r.steps).length;
+        out.push("phone:overview:" + base);
+        for (let i = 1; i <= n; i++) out.push("phone:step:" + base + "/" + i);
+        out.push("phone:arrived:" + base);
+      });
+    });
+    return out;
+  }
   function heatControls() {
     const dev = seg("hm-device"), prev = $("hm-screen").value;
     const c = {};
     EVENTS.filter((e) => e.type === "click" && e.device === dev && e.x != null).forEach((e) => (c[e.screen] = (c[e.screen] || 0) + 1));
-    const list = Object.entries(c).sort((a, b) => b[1] - a[1]);
-    if (!list.length) list.push([dev === "kiosk" ? "kiosk:welcome" : "phone:list", 0]);
+    // Every screen of the device in journey order (also ones nobody tapped yet), then any others seen in the data
+    const all = allScreens(dev);
+    Object.keys(c).forEach((k) => { if (!all.includes(k)) all.push(k); });
+    const list = all.map((k) => [k, c[k] || 0]);
     $("hm-screen").innerHTML = list.map(([s, n]) => `<option value="${esc(s)}">${esc(screenName(s))} · ${n} tap${n === 1 ? "" : "s"}</option>`).join("");
     if (list.some(([s]) => s === prev)) $("hm-screen").value = prev;
     drawHeat();

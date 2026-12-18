@@ -8,7 +8,7 @@
   if (window.WFA) window.WF_QR_URL = (id) => window.WFA.handoffUrl(id);
   const stage = document.getElementById('stage');
   const IDLE_MS = 60000;
-  // Presenter mode: kiosk.html?demo never resets to the start screen while you talk
+  // Presenter mode: kiosk.html?demo waits 3 minutes (not 1) before starting over
   const DEMO = /[?&]demo\b/.test(location.search);
   const st = { screen: 'intro', dest: null, lang: 'en', help: false, bldg: null };
   let lastScreen = null, busy = false, slideTimer = null;
@@ -43,7 +43,7 @@
     if (W.byId(id)) { st.screen = 'qr'; st.dest = id; } else { st.screen = id === 'start' ? 'welcome' : 'intro'; st.dest = null; }
     st.help = false;
   }
-  function setHash(id) { history.replaceState(null, '', id ? `#${id}` : location.pathname); }
+  function setHash(id) { history.replaceState(null, "", id ? `#${id}` : location.pathname + location.search); }
 
   function render() {
     // Entrance animation only when the screen itself changes (not on a language switch or help)
@@ -94,12 +94,24 @@
     stage.style.height = `${800 * s}px`;
   }
 
+  // Back to the start screen and a fresh session for the next visitor
+  function startOver(reason) {
+    clearTimeout(idle); clearTimeout(warnTimer); hideWarn(); focusOnRender = false;
+    A.reset(reason);
+    Object.assign(st, { screen: 'intro', dest: null, lang: 'en', help: false, bldg: null }); setHash(null); render();
+  }
   function resetIdle() {
     clearTimeout(idle); clearTimeout(warnTimer); hideWarn();
-    if (DEMO) return;
-    warnTimer = setTimeout(showWarn, IDLE_MS - WARN_MS);
-    idle = setTimeout(() => { hideWarn(); focusOnRender = false; A.reset('idle'); Object.assign(st, { screen: 'intro', dest: null, lang: 'en', help: false, bldg: null }); setHash(null); render(); }, IDLE_MS);
+    const wait = DEMO ? 180000 : IDLE_MS;   // presenter mode: 3 minutes, so you can talk
+    warnTimer = setTimeout(showWarn, wait - WARN_MS);
+    idle = setTimeout(() => startOver('idle'), wait);
   }
+  // Esc on the keyboard: start over now (handy between test participants)
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || stage.querySelector('.idle-warn')) return;
+    if (st.help) { st.help = false; render(); return; }   // Esc closes the help panel first
+    startOver('manual');
+  });
 
   // Touch feedback: a ripple spreads from the finger on any button
   stage.addEventListener('pointerdown', (e) => {

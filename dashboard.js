@@ -16,8 +16,9 @@
   let period = 0;
   try { period = Number(localStorage.getItem("wf-dash-period") || 0); } catch (e) {}
 
-  async function load() {
-    $("sub").textContent = "Loading…";
+  let lastCount = -1;
+  async function load(quiet) {
+    if (!quiet) $("sub").textContent = "Loading…";
     try {
       const r = await fetch("/api/events", { cache: "no-store" });
       if (!r.ok) throw new Error(r.status);
@@ -28,8 +29,13 @@
       source = '<span class="src">This browser only · database not reachable</span>';
     }
     ALL.sort((a, b) => a.t_utc - b.t_utc);
+    if (quiet && ALL.length === lastCount) return;   // nothing new: don't redraw
+    lastCount = ALL.length;
     build();
   }
+  // Live: redraw as soon as the kiosk (another tab in this browser) records something, and check every 5 s
+  window.addEventListener("storage", (e) => { if (e.key === "wf-log") load(true); });
+  setInterval(() => { if (!document.hidden) load(true); }, 5000);
 
   /* ---------- sessions ---------- */
   function build() {

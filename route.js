@@ -88,7 +88,7 @@
     lastHash = location.hash;
     const s = parse();
     let html, title;
-    const t = L[lang], nm = s.id ? W.nameParts(W.byId(s.id)).n : '';
+    const t = L[lang], nm = s.id ? W.nameParts(W.byId(s.id)).n.replace(/\u00AD/g, '') : '';
     if (s.view === 'list') { html = listScreen(); title = t.tChoose; }
     else if (s.view === 'choice') { html = W.phoneAccessChoice(s.id); title = `${t.tChoice} · ${nm}`; }
     else if (s.view === 'overview') { html = W.phoneOverview(s.id, s.mode); title = `${t.tRoute} ${nm}`; }

@@ -45,8 +45,8 @@ window.WFS = (function () {
       where: "Wohin möchten Sie?",
       help: "Hilfe?", reception: "Empfang",
       routeTo: "Route zu",
-      scan: "Mit der Handykamera scannen, um diese Route zu öffnen.",
-      noApp: "Keine App nötig. Die Route öffnet sich im Browser Ihres Handys.",
+      scan: "Mit der Handykamera scannen und loslaufen.",
+      noApp: "Keine App nötig. Öffnet sich im Browser.",
       phoneNote: "Die Wegbeschreibung erscheint Schritt für Schritt auf Ihrem Handy.",
       stepFree: "Diese Route hat Treppen. Ihr Handy bietet eine stufenlose Route mit dem Aufzug an.",
       back: "Zurück zur Zielauswahl",
@@ -547,7 +547,7 @@ window.WFS = (function () {
     const d = byId(destId), r = routeOf(destId, mode);
     return phoneChrome(destId, `
       <div class="p-dest-hero">${d.card ? `<div class="pdh-photo"><img src="${d.card}" alt=""></div>` : ""}
-        <div class="pdh-txt"><p class="eyebrow p-eyebrow">${pt().routeTo}</p><h1 class="p-title">${nameParts(d).n}${nameParts(d).sub ? `<small class="h-sub">${nameParts(d).sub}</small>` : ""}</h1></div>
+        <div class="pdh-txt"><p class="eyebrow p-eyebrow">${pt().routeTo}</p><h1 class="p-title${nameParts(d).n.length > 14 ? " long" : ""}">${nameParts(d).n}${nameParts(d).sub ? `<small class="h-sub">${nameParts(d).sub}</small>` : ""}</h1></div>
         ${pMascot(1, pt().followMe)}</div>
       <div class="start-row"><span class="dot"></span>${pt().here}</div>
       ${modeBadge(destId, mode)}

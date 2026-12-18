@@ -47,7 +47,7 @@ const OUTDOOR_TO_CUBE = [
 window.DESTINATIONS = [
   { id: "cube",  name: "The Cube",                de: "The Cube",                    icon: "cube",  card: "photos/card-cube.jpg" },
   { id: "lib",   name: "Library · The Cube",      de: "Bibliothek · The Cube",       icon: "book",  card: "photos/card-lib.jpg" },
-  { id: "event", name: "Event Space · 5th floor", de: "Veranstaltungsraum · 5. OG", icon: "event", card: "photos/card-event.jpg" },
+  { id: "event", name: "Event Space · 5th floor", de: "Veranstaltungs\u00ADraum · 5. OG", icon: "event", card: "photos/card-event.jpg" },
   { id: "service", name: "Service Hub · 1st floor", de: "Service Hub · 1. OG",        icon: "service", card: "photos/card-service.jpg" },
 ];
 

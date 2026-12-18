@@ -1271,3 +1271,9 @@ a.kcard.pressed .kc-go { background: var(--orange); }
 }
 @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
 .arrive-hero h1, .arrive-hero .dname, .arrive-hero p { position: relative; z-index: 2; text-shadow: 0 2px 10px rgba(0,0,0,.45); }
+
+/* ---------- German fits: long words break at the right place, QR card grows instead of overflowing ---------- */
+.at-dest .nm, .kc-txt b, .pdh-txt .p-title, .k-qr h1 { hyphens: manual; -webkit-hyphens: manual; overflow-wrap: break-word; }
+.qr-card { height: auto; min-height: 200px; }
+.qr-text { min-width: 0; }
+.pdh-txt .p-title.long { font-size: 24px; }

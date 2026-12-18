@@ -22,7 +22,7 @@
      without the "sample" flag, and the sids start with "sample-". */
   // On with ?sample or the "Sample data" button (remembered for this tab)
   let SAMPLE = /[?&]sample\b/.test(location.search);
-  try { if (sessionStorage.getItem("wf-sample-on") === "1") SAMPLE = true; } catch (e) {}
+
   function makeSample() {
     const R = Math.random, pick = (a) => a[Math.floor(R() * a.length)], between = (a, b) => a + R() * (b - a);
     const ev = [], now = Date.now();
@@ -483,7 +483,6 @@
     SESSIONS.map((s) => ({ sid: s.sid, start_utc: new Date(s.start).toISOString(), start_ms: s.start, end_ms: s.end, length_ms: s.length, kiosk: s.kiosk, phone: s.phone, lang: s.lang, destination: s.dest, mode: s.mode, max_step: s.maxStep, steps: s.total, arrived: s.arrived, time_to_arrive_ms: s.timeToArrive, nav_time_ms: s.navTime, back_taps: s.backs, help: s.helps, taps: s.taps, ended_by: s.endedBy }))), "text/csv"));
   $("json").addEventListener("click", () => download(`wayfinding-events-${stamp()}.json`, JSON.stringify(EVENTS, null, 2), "application/json"));
   $("refresh").addEventListener("click", load);
-  $("sample").addEventListener("click", () => { sampleOn(!SAMPLE); lastCount = -1; load(); });
 
   load();
 })();

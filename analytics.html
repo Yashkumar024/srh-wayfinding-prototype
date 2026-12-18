@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261214r">
+  <link rel="stylesheet" href="styles.css?v=20261214s">
   <style>
     body { background: var(--warm); }
     .dash { max-width: 1360px; margin: 0 auto; padding: 22px 24px 48px; }
@@ -25,6 +25,7 @@
     .btn.primary { background: var(--orange); border-color: var(--orange); color: #fff; }
     .src { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--stone); color: var(--char-2); }
     .src.live { background: #DDF0E4; color: #1E5E38; }
+    #sample[aria-pressed="true"] { background: #FFE7B8; border-color: #E8A93A; }
     .src.sample { background: #FFE7B8; color: #7A4B00; margin-left: 6px; }
 
     .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
@@ -120,6 +121,7 @@
         <button data-d="1">24 h</button><button data-d="7">7 days</button><button data-d="30">30 days</button><button data-d="0">All</button>
       </div>
       <button class="btn" id="refresh">Refresh</button>
+      <button class="btn" id="sample" aria-pressed="false">Sample data</button>
       <button class="btn primary" id="csv">Events CSV</button>
       <button class="btn" id="scsv">Sessions CSV</button>
       <button class="btn" id="json">JSON</button>
@@ -211,7 +213,7 @@
   </div>
   <p class="note dim" style="margin-top:20px">Anonymous study data: no names, no IP addresses, no cookies. A kiosk session starts with the first tap and ends after 60 seconds without a touch; scanning the QR code carries it to the phone.</p>
 </main>
-<script src="routes.js?v=20261214r"></script>
-<script src="dashboard.js?v=20261214r"></script>
+<script src="routes.js?v=20261214s"></script>
+<script src="dashboard.js?v=20261214s"></script>
 </body>
 </html>

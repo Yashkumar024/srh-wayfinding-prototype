@@ -20,7 +20,9 @@
      Clearly labelled demo data: 6 made-up visitors in the last hour, so the dashboard
      can be shown with something in it. Never mixed into the CSV/JSON as real data
      without the "sample" flag, and the sids start with "sample-". */
-  const SAMPLE = /[?&]sample\b/.test(location.search);
+  // On with ?sample or the "Sample data" button (remembered for this tab)
+  let SAMPLE = /[?&]sample\b/.test(location.search);
+  try { if (sessionStorage.getItem("wf-sample-on") === "1") SAMPLE = true; } catch (e) {}
   function makeSample() {
     const R = Math.random, pick = (a) => a[Math.floor(R() * a.length)], between = (a, b) => a + R() * (b - a);
     const ev = [], now = Date.now();
@@ -80,10 +82,16 @@
     return ev.filter((e) => e.t_utc <= now);
   }
   let sampleEv = null;
-  if (SAMPLE) {   // same sample for this tab, so a reload or the live refresh doesn't reshuffle it
-    try { sampleEv = JSON.parse(sessionStorage.getItem("wf-sample") || "null"); } catch (e) {}
-    if (!sampleEv) { sampleEv = makeSample(); try { sessionStorage.setItem("wf-sample", JSON.stringify(sampleEv)); } catch (e) {} }
+  function sampleOn(on) {   // same sample for this tab, so a reload or the live refresh doesn't reshuffle it
+    SAMPLE = on; sampleEv = null;
+    try { sessionStorage.setItem("wf-sample-on", on ? "1" : "0"); } catch (e) {}
+    if (on) {
+      try { sampleEv = JSON.parse(sessionStorage.getItem("wf-sample") || "null"); } catch (e) {}
+      if (!sampleEv) { sampleEv = makeSample(); try { sessionStorage.setItem("wf-sample", JSON.stringify(sampleEv)); } catch (e) {} }
+    }
+    const b = document.getElementById("sample"); if (b) b.setAttribute("aria-pressed", on);
   }
+  sampleOn(SAMPLE);
 
   let lastCount = -1;
   async function load(quiet) {
@@ -475,6 +483,7 @@
     SESSIONS.map((s) => ({ sid: s.sid, start_utc: new Date(s.start).toISOString(), start_ms: s.start, end_ms: s.end, length_ms: s.length, kiosk: s.kiosk, phone: s.phone, lang: s.lang, destination: s.dest, mode: s.mode, max_step: s.maxStep, steps: s.total, arrived: s.arrived, time_to_arrive_ms: s.timeToArrive, nav_time_ms: s.navTime, back_taps: s.backs, help: s.helps, taps: s.taps, ended_by: s.endedBy }))), "text/csv"));
   $("json").addEventListener("click", () => download(`wayfinding-events-${stamp()}.json`, JSON.stringify(EVENTS, null, 2), "application/json"));
   $("refresh").addEventListener("click", load);
+  $("sample").addEventListener("click", () => { sampleOn(!SAMPLE); lastCount = -1; load(); });
 
   load();
 })();

@@ -16,6 +16,75 @@
   let period = 0;
   try { period = Number(localStorage.getItem("wf-dash-period") || 0); } catch (e) {}
 
+  /* ---------- sample sessions (analytics.html?sample) ----------
+     Clearly labelled demo data: 6 made-up visitors in the last hour, so the dashboard
+     can be shown with something in it. Never mixed into the CSV/JSON as real data
+     without the "sample" flag, and the sids start with "sample-". */
+  const SAMPLE = /[?&]sample\b/.test(location.search);
+  function makeSample() {
+    const R = Math.random, pick = (a) => a[Math.floor(R() * a.length)], between = (a, b) => a + R() * (b - a);
+    const ev = [], now = Date.now();
+    const plans = [
+      { dest: "lib", outcome: "arrived" }, { dest: "cube", outcome: "arrived" }, { dest: "event", outcome: "arrived" },
+      { dest: "service", outcome: "arrived" }, { dest: pick(["lib", "event"]), outcome: "dropped" }, { dest: pick(["cube", "service"]), outcome: "kiosk-only" },
+    ].sort(() => R() - 0.5);
+    plans.forEach((pl, n) => {
+      const sid = "sample-" + Math.random().toString(36).slice(2, 8);
+      const lang = R() < 0.35 ? "de" : "en";
+      let t = now - between(4, 58) * 60000;        // somewhere in the last hour
+      const t0 = t;
+      const add = (device, type, screen, extra = {}) => ev.push(Object.assign({
+        id: Math.random().toString(36).slice(2, 10), sid, device, type, screen, lang, sample: true,
+        t_utc: Math.round(t), iso: new Date(t).toISOString(), elapsed_ms: Math.round(t - t0),
+        vw: device === "kiosk" ? 1080 : 390, vh: device === "kiosk" ? 1920 : 844,
+      }, extra));
+      const tap = (device, screen, act, value, x, y, label) => add(device, "click", screen, { act, value, label, x: x + between(-0.04, 0.04), y: y + between(-0.02, 0.02) });
+      // kiosk
+      add("kiosk", "session_start", "kiosk:intro", { from: "kiosk" });
+      add("kiosk", "view", "kiosk:intro");
+      t += between(3, 12) * 1000;
+      if (R() < 0.5) {   // went via the campus map
+        tap("kiosk", "kiosk:intro", "start", "", 0.5, 0.93, "See all places on the campus map");
+        t += 400; add("kiosk", "view", "kiosk:welcome");
+        t += between(4, 15) * 1000;
+        if (R() < 0.25) { tap("kiosk", "kiosk:welcome", "help", "", 0.3, 0.95, "Need help?"); t += between(5, 10) * 1000; tap("kiosk", "kiosk:welcome", "closehelp", "", 0.5, 0.92, "Close"); t += 2000; }
+        tap("kiosk", "kiosk:welcome", "select", pl.dest, ["cube", "event"].includes(pl.dest) ? 0.27 : 0.73, ["cube", "lib"].includes(pl.dest) ? 0.58 : 0.79, "");
+      } else {
+        tap("kiosk", "kiosk:intro", "select", pl.dest, ["cube", "event"].includes(pl.dest) ? 0.27 : 0.73, ["cube", "lib"].includes(pl.dest) ? 0.8 : 0.87, "");
+      }
+      t += 300; add("kiosk", "view", "kiosk:qr:" + pl.dest, { route: pl.dest });
+      if (pl.outcome === "kiosk-only") { t += 60000; add("kiosk", "session_end", "kiosk:qr:" + pl.dest, { reason: "idle" }); return; }
+      // phone (QR scanned)
+      t += between(6, 20) * 1000;
+      let mode, base = pl.dest;
+      add("phone", "session_start", "phone:list", { from: "qr", route: pl.dest });
+      if (ROUTES[pl.dest] && ROUTES[pl.dest].stepFree) {
+        add("phone", "view", "phone:choice:" + pl.dest, { route: pl.dest });
+        t += between(3, 8) * 1000; mode = R() < 0.5 ? "lift" : "stairs";
+        tap("phone", "phone:choice:" + pl.dest, "mode", mode, 0.5, mode === "lift" ? 0.33 : 0.43, mode === "lift" ? "Yes, step-free" : "No, stairs are fine");
+        base = pl.dest + "/" + mode;
+      }
+      const r = ROUTES[pl.dest] || { steps: new Array(8) }, steps = (mode === "lift" && r.stepFree && r.stepFree.steps ? r.stepFree.steps : r.steps).length;
+      const ctx = { route: pl.dest, mode, steps };
+      t += 400; add("phone", "view", "phone:overview:" + base, ctx);
+      t += between(5, 15) * 1000; tap("phone", "phone:overview:" + base, "start", "", 0.5, 0.94, "Start directions");
+      const last = pl.outcome === "dropped" ? 2 + Math.floor(R() * 3) : steps;
+      for (let i = 1; i <= last; i++) {
+        t += 400; add("phone", "view", "phone:step:" + base + "/" + i, Object.assign({ step: i }, ctx));
+        t += between(8, 28) * 1000;
+        if (i > 1 && R() < 0.12) { tap("phone", "phone:step:" + base + "/" + i, "prev", "", 0.15, 0.94, "Previous step"); t += 400; add("phone", "view", "phone:step:" + base + "/" + (i - 1), Object.assign({ step: i - 1 }, ctx)); t += between(5, 10) * 1000; tap("phone", "phone:step:" + base + "/" + (i - 1), "next", "", 0.65, 0.94, "Next step"); t += 400; add("phone", "view", "phone:step:" + base + "/" + i, Object.assign({ step: i }, ctx)); t += between(4, 9) * 1000; }
+        if (i < last || pl.outcome === "arrived") tap("phone", "phone:step:" + base + "/" + i, "next", "", 0.65, 0.94, i === steps ? "I’ve arrived" : "Next step");
+      }
+      if (pl.outcome === "arrived") { t += 400; add("phone", "view", "phone:arrived:" + base, ctx); add("phone", "arrive", "phone:arrived:" + base, ctx); }
+    });
+    return ev.filter((e) => e.t_utc <= now);
+  }
+  let sampleEv = null;
+  if (SAMPLE) {   // same sample for this tab, so a reload or the live refresh doesn't reshuffle it
+    try { sampleEv = JSON.parse(sessionStorage.getItem("wf-sample") || "null"); } catch (e) {}
+    if (!sampleEv) { sampleEv = makeSample(); try { sessionStorage.setItem("wf-sample", JSON.stringify(sampleEv)); } catch (e) {} }
+  }
+
   let lastCount = -1;
   async function load(quiet) {
     if (!quiet) $("sub").textContent = "Loading…";
@@ -28,6 +97,7 @@
       try { ALL = JSON.parse(localStorage.getItem("wf-log") || "[]"); } catch (er) { ALL = []; }
       source = '<span class="src">This browser only · database not reachable</span>';
     }
+    if (sampleEv) { ALL = ALL.concat(sampleEv); source += ' <span class="src sample">Includes 6 sample sessions (made up, not participants)</span>'; }
     ALL.sort((a, b) => a.t_utc - b.t_utc);
     if (quiet && ALL.length === lastCount) return;   // nothing new: don't redraw
     lastCount = ALL.length;
